@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Put do otoka — Apprendre le croate</title>
+<meta name="theme-color" content="#123C4A" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Put do otoka" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<link rel="icon" href="icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1E2A2E; --limestone:#F3EEE0; --limestoneDeep:#E7DFC8;
+    --teal:#123C4A; --tealSoft:#2A5A69; --stone:#7C93A0;
+    --olive:#6E7B4F; --oliveDeep:#525C3B; --wine:#7A3B4A; --wineSoft:#9C5566; --sand:#D9C8A0;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:var(--limestone); color:var(--ink); font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased; overscroll-behavior-y:none;}
+  body{padding-bottom:env(safe-area-inset-bottom);}
+  .wrap{max-width:520px; margin:0 auto; padding:32px 20px calc(40px + env(safe-area-inset-bottom));}
+  header{text-align:center; margin-bottom:28px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--wine); margin:0 0 8px;}
+  h1{font-family:'Fraunces',serif; font-weight:700; font-size:2.1rem; line-height:1.1; margin:0;}
+  .sub{opacity:.6; font-size:.9rem; margin-top:8px;}
+  .route{position:relative; display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:32px; padding:0 4px;}
+  .route::before{content:""; position:absolute; left:20px; right:20px; top:18px; height:1px;
+    background-image:repeating-linear-gradient(to right, var(--stone) 0 6px, transparent 6px 12px);}
+  .stop{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; cursor:pointer; padding:0; flex:1;}
+  .dot{width:38px; height:38px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-size:16px;
+    background:var(--limestone); border:2px solid var(--stone); transition:transform .15s ease;}
+  .stop.active .dot{background:var(--wine); border-color:var(--wine); transform:scale(1.1); color:var(--limestone);}
+  .stop-place{font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--stone);}
+  .stop.active .stop-place{color:var(--wine);}
+  .stop-label{font-size:11px; color:var(--stone);}
+  .stop.active .stop-label{color:var(--ink); font-weight:600;}
+  main{background:#fff; border:1px solid rgba(124,147,160,.2); border-radius:20px; padding:22px;}
+  footer{text-align:center; font-size:11px; opacity:.4; margin-top:26px;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .chip{padding:8px 15px; border-radius:999px; font-size:13px; border:1px solid var(--stone); background:transparent; color:var(--ink); cursor:pointer;}
+  .chip.active{background:var(--wine); border-color:var(--wine); color:var(--limestone);}
+  .chip.g{border-color:var(--stone);}
+  .chip.g.active{background:var(--olive); border-color:var(--olive); color:var(--limestone);}
+
+  .flashcard{width:100%; text-align:left; border-radius:18px; padding:32px; min-height:150px; border:1px solid rgba(124,147,160,.35);
+    background:var(--limestoneDeep); color:var(--ink); cursor:pointer; display:flex; flex-direction:column; justify-content:center; gap:8px;}
+  .flashcard.flipped{background:var(--teal); color:var(--limestone);}
+  .fc-label{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.15em; text-transform:uppercase; opacity:.6;}
+  .fc-word{font-family:'Fraunces',serif; font-weight:600; font-size:1.7rem;}
+  .fc-hint{font-size:11px; opacity:.5; margin-top:6px;}
+
+  .nav-row{display:flex; align-items:center; justify-content:space-between; margin-top:18px;}
+  .round-btn{width:42px; height:42px; border-radius:999px; border:none; background:var(--limestoneDeep); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer;}
+  .count{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--tealSoft);}
+
+  .card{border-radius:14px; padding:16px; background:var(--limestoneDeep); margin-bottom:12px;}
+  .card-title{font-family:'Fraunces',serif; font-weight:600; font-size:1.1rem; color:var(--wine);}
+  .card-use{font-size:13px; margin-top:4px; opacity:.8;}
+  .card-ex{font-size:13px; margin-top:8px; font-style:italic;}
+  .card-ex span{opacity:.6; font-style:normal;}
+  .row-between{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .conj-row{display:flex; justify-content:space-between; font-size:13px; border-bottom:1px solid rgba(124,147,160,.25); padding:5px 0;}
+  .conj-row span:first-child{opacity:.6;}
+  .conj-row span:last-child{font-weight:600;}
+  .conj-grid{display:grid; grid-template-columns:1fr 1fr; gap:0 24px; margin-top:10px;}
+  .note-box{border-radius:14px; padding:15px; background:var(--teal); color:var(--limestone); font-size:13px; line-height:1.5; margin-top:14px;}
+  .p-note{border-radius:14px; padding:15px; background:#fff; border:1px solid rgba(124,147,160,.2); margin-bottom:10px;}
+
+  .builder-target{min-height:50px; display:flex; flex-wrap:wrap; gap:8px; padding:12px; border-radius:12px; background:#fff; border:1px dashed var(--stone); margin-bottom:12px;}
+  .builder-empty{font-size:13px; opacity:.3;}
+  .word-chip{padding:7px 14px; border-radius:999px; font-size:13px; border:none; cursor:pointer;}
+  .word-chip.chosen{background:var(--teal); color:var(--limestone);}
+  .word-chip.pool{background:var(--sand); color:var(--ink);}
+  .builder-pool{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .btn{padding:9px 18px; border-radius:999px; font-size:13px; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px;}
+  .btn-wine{background:var(--wine); color:var(--limestone);}
+  .btn-teal{background:var(--teal); color:var(--limestone);}
+  .btn:disabled{opacity:.3; cursor:default;}
+  .result-ok{color:var(--oliveDeep); font-weight:600; font-size:13px;}
+  .result-ko{color:var(--wine); font-weight:600; font-size:13px;}
+
+  .q-meta{display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--tealSoft); margin-bottom:14px;}
+  .q-text{font-family:'Fraunces',serif; font-weight:600; font-size:1.25rem; margin-bottom:16px;}
+  .opt{display:flex; justify-content:space-between; align-items:center; width:100%; text-align:left; padding:13px 16px; border-radius:12px; border:none; background:var(--limestoneDeep); color:var(--ink); font-size:14px; margin-bottom:9px; cursor:pointer;}
+  .opt.correct{background:var(--olive); color:var(--limestone);}
+  .opt.wrong{background:var(--wineSoft); color:var(--limestone);}
+  .quiz-end{text-align:center; padding:36px 0;}
+  .quiz-end .score{font-family:'Fraunces',serif; font-weight:700; font-size:2rem; margin:14px 0 4px;}
+
+  .install-banner{position:fixed; left:0; right:0; bottom:0; background:var(--teal); color:var(--limestone); padding:12px 18px calc(12px + env(safe-area-inset-bottom)); font-size:12.5px; display:none; align-items:center; justify-content:space-between; gap:10px; z-index:50;}
+  .install-banner.show{display:flex;}
+  .install-banner button{background:var(--wine); color:var(--limestone); border:none; border-radius:999px; padding:7px 12px; font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Učim hrvatski</p>
+    <h1>Put do otoka</h1>
+    <p class="sub">Le chemin vers l'île — apprends le croate, escale par escale.</p>
+  </header>
+  <div class="route" id="route"></div>
+  <main id="main"></main>
+  <footer>Sretan put — bon voyage vers ton île 🌊</footer>
+</div>
+<div class="install-banner" id="installBanner">
+  <span>Ajoute cette appli à ton écran d'accueil : touche <strong>Partager</strong> puis <strong>Sur l'écran d'accueil</strong>.</span>
+  <button onclick="document.getElementById('installBanner').classList.remove('show')">OK</button>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const VOCAB_CATEGORIES = [
+  { id:"base", label:"Premiers mots", icon:"👋", words:[
+    {hr:"Dobar dan", fr:"Bonjour (formel)"},{hr:"Bok", fr:"Salut"},{hr:"Hvala", fr:"Merci"},
+    {hr:"Molim", fr:"Je t'en prie / S'il te plaît"},{hr:"Da", fr:"Oui"},{hr:"Ne", fr:"Non"},
+    {hr:"Oprostite", fr:"Excusez-moi"},{hr:"Kako se zovete?", fr:"Comment vous appelez-vous ?"},
+    {hr:"Drago mi je", fr:"Enchanté(e)"},{hr:"Doviđenja", fr:"Au revoir"} ]},
+  { id:"brojevi", label:"Chiffres", icon:"①", words:[
+    {hr:"jedan", fr:"un"},{hr:"dva", fr:"deux"},{hr:"tri", fr:"trois"},{hr:"četiri", fr:"quatre"},
+    {hr:"pet", fr:"cinq"},{hr:"šest", fr:"six"},{hr:"sedam", fr:"sept"},{hr:"osam", fr:"huit"},
+    {hr:"devet", fr:"neuf"},{hr:"deset", fr:"dix"} ]},
+  { id:"otok", label:"Îles & ferries", icon:"⛴", words:[
+    {hr:"otok", fr:"île"},{hr:"trajekt", fr:"ferry"},{hr:"luka", fr:"port"},{hr:"pristanište", fr:"embarcadère"},
+    {hr:"raspored", fr:"horaire"},{hr:"karta", fr:"billet"},{hr:"kopno", fr:"continent (la terre ferme)"},
+    {hr:"plovi", fr:"il/elle navigue"},{hr:"vjetar", fr:"vent"},{hr:"more", fr:"mer"} ]},
+  { id:"konoba", label:"À table", icon:"🍽", words:[
+    {hr:"konoba", fr:"taverne traditionnelle"},{hr:"jelovnik", fr:"menu"},{hr:"račun", fr:"addition"},
+    {hr:"riba", fr:"poisson"},{hr:"vino", fr:"vin"},{hr:"voda", fr:"eau"},
+    {hr:"Molim račun", fr:"L'addition, s'il vous plaît"},{hr:"ukusno", fr:"délicieux"} ]},
+  { id:"nekretnina", label:"Immobilier", icon:"🏠", words:[
+    {hr:"nekretnina", fr:"bien immobilier"},{hr:"kuća", fr:"maison"},{hr:"zemljište", fr:"terrain"},
+    {hr:"vlasnik", fr:"propriétaire"},{hr:"ugovor", fr:"contrat"},{hr:"bilježnik", fr:"notaire"},
+    {hr:"zemljišne knjige", fr:"livre foncier"},{hr:"katastar", fr:"cadastre"},
+    {hr:"uknjižba", fr:"inscription au registre"},{hr:"cijena", fr:"prix"} ]},
+  { id:"obitelj", label:"Famille", icon:"👪", words:[
+    {hr:"obitelj", fr:"famille"},{hr:"majka", fr:"mère"},{hr:"otac", fr:"père"},{hr:"sestra", fr:"sœur"},
+    {hr:"brat", fr:"frère"},{hr:"sin", fr:"fils"},{hr:"kći", fr:"fille"},{hr:"baka", fr:"grand-mère"},
+    {hr:"djed", fr:"grand-père"},{hr:"prijatelj", fr:"ami"} ]},
+  { id:"vrijeme", label:"Temps & jours", icon:"🕓", words:[
+    {hr:"ponedjeljak", fr:"lundi"},{hr:"utorak", fr:"mardi"},{hr:"srijeda", fr:"mercredi"},
+    {hr:"četvrtak", fr:"jeudi"},{hr:"petak", fr:"vendredi"},{hr:"subota", fr:"samedi"},
+    {hr:"nedjelja", fr:"dimanche"},{hr:"jučer", fr:"hier"},{hr:"danas", fr:"aujourd'hui"},{hr:"sutra", fr:"demain"} ]},
+  { id:"smjer", label:"Directions", icon:"🧭", words:[
+    {hr:"lijevo", fr:"à gauche"},{hr:"desno", fr:"à droite"},{hr:"ravno", fr:"tout droit"},
+    {hr:"blizu", fr:"proche"},{hr:"daleko", fr:"loin"},{hr:"sjever", fr:"nord"},{hr:"jug", fr:"sud"},
+    {hr:"istok", fr:"est"},{hr:"zapad", fr:"ouest"} ]},
+  { id:"meteo", label:"Météo", icon:"☀", words:[
+    {hr:"sunčano", fr:"ensoleillé"},{hr:"kišovito", fr:"pluvieux"},{hr:"vjetrovito", fr:"venteux"},
+    {hr:"oblačno", fr:"nuageux"},{hr:"toplo", fr:"chaud"},{hr:"hladno", fr:"froid"} ]},
+  { id:"kupovina", label:"Achats", icon:"🛍", words:[
+    {hr:"dućan", fr:"magasin"},{hr:"tržnica", fr:"marché"},{hr:"jeftino", fr:"bon marché"},
+    {hr:"skupo", fr:"cher"},{hr:"kupiti", fr:"acheter"},{hr:"prodati", fr:"vendre"},
+    {hr:"Koliko to košta?", fr:"Combien ça coûte ?"} ]},
+];
+
+const CASES = [
+  {name:"Nominativ", use:"sujet — qui / quoi", kuca:"kuća", ex:"Kuća je stara.", exFr:"La maison est vieille."},
+  {name:"Genitiv", use:"possession, absence — de qui / de quoi", kuca:"kuće", ex:"Boja kuće.", exFr:"La couleur de la maison."},
+  {name:"Dativ", use:"destination — à qui / à quoi", kuca:"kući", ex:"Idem kući.", exFr:"Je rentre à la maison."},
+  {name:"Akuzativ", use:"objet direct — qui / quoi (COD)", kuca:"kuću", ex:"Gledam kuću.", exFr:"Je regarde la maison."},
+  {name:"Vokativ", use:"on s'adresse à…", kuca:"kućo", ex:"Kućo moja!", exFr:"Ô ma maison !"},
+  {name:"Lokativ", use:"lieu, sujet de discussion — où / à propos de quoi", kuca:"kući", ex:"Pričamo o kući.", exFr:"On parle de la maison."},
+  {name:"Instrumental", use:"moyen, accompagnement — avec quoi / avec qui", kuca:"kućom", ex:"Ponosan kućom.", exFr:"Fier de la maison."},
+];
+
+const VERBS = [
+  {inf:"biti — être", rows:[["ja","sam"],["ti","si"],["on/ona/ono","je"],["mi","smo"],["vi","ste"],["oni/one/ona","su"]]},
+  {inf:"imati — avoir", rows:[["ja","imam"],["ti","imaš"],["on/ona/ono","ima"],["mi","imamo"],["vi","imate"],["oni/one/ona","imaju"]]},
+  {inf:"htjeti — vouloir", rows:[["ja","želim"],["ti","želiš"],["on/ona/ono","želi"],["mi","želimo"],["vi","želite"],["oni/one/ona","žele"]]},
+  {inf:"raditi — travailler (groupe -iti)", rows:[["ja","radim"],["ti","radiš"],["on/ona/ono","radi"],["mi","radimo"],["vi","radite"],["oni/one/ona","rade"]]},
+  {inf:"ići — aller (irrégulier)", rows:[["ja","idem"],["ti","ideš"],["on/ona/ono","ide"],["mi","idemo"],["vi","idete"],["oni/one/ona","idu"]]},
+];
+const VERB_GROUPS_NOTE = "Les verbes croates se répartissent surtout selon la voyelle de l'infinitif : -ati (gledati, kupovati), -iti (raditi, voljeti au présent en -im) et -jeti/-eti. Le radical du présent ne se devine pas toujours de l'infinitif — mieux vaut apprendre les deux formes ensemble (infinitif + 1ère personne du singulier).";
+const ASPECT_NOTE = "Presque chaque verbe croate existe en deux versions : imperfective (action en cours ou habituelle) et perfective (action ponctuelle, achevée). Exemple : gledati (regarder, en cours) / pogledati (jeter un regard, ponctuel) ; piti (boire) / popiti (boire entièrement). Le perfectif se forme souvent avec un préfixe (po-, pro-, na-…).";
+
+const TENSES = {
+  perfekt:{ title:"Perfekt — le passé courant",
+    note:"Formé avec le présent de biti + le participe passé (accordé en genre/nombre). C'est le temps du passé le plus utilisé à l'oral.",
+    example:"raditi → radio/radila/radilo (travaillé)",
+    rows:[["ja (m/f)","sam radio / sam radila"],["ti (m/f)","si radio / si radila"],
+      ["on / ona / ono","je radio / je radila / je radilo"],["mi (m/f)","smo radili / smo radile"],
+      ["vi (m/f)","ste radili / ste radile"],["oni / one / ona","su radili / su radile / su radila"]]},
+  futur:{ title:"Futur I — le futur simple",
+    note:"Formé avec ću / ćeš / će / ćemo / ćete / će + l'infinitif. À l'oral, l'infinitif perd souvent son -i final et se colle à l'auxiliaire (radit ću).",
+    example:"ići → ići ću (j'irai)",
+    rows:[["ja","ću ići"],["ti","ćeš ići"],["on/ona/ono","će ići"],["mi","ćemo ići"],["vi","ćete ići"],["oni/one/ona","će ići"]]},
+};
+
+const ADJECTIVES = { note:"L'adjectif se place avant le nom et s'accorde en genre, en nombre et en cas avec lui.",
+  rows:[["masculin","velik otok","un grand île (m)"],["féminin","velika kuća","une grande maison (f)"],
+    ["neutre","veliko selo","un grand village (n)"],["pluriel","veliki otoci / velike kuće / velika sela","grand(e)s… (m/f/n)"]]};
+
+const SENTENCE_RULES = [
+  {title:"Ordre des mots", body:"L'ordre neutre est Sujet – Verbe – Complément, mais grâce aux cas (qui indiquent la fonction du mot), l'ordre reste assez libre pour l'emphase. Le sujet (\"ja\", \"ti\"…) est souvent omis car le verbe conjugué l'indique déjà."},
+  {title:"Négation", body:"\"Ne\" se place juste avant le verbe : Ne razumijem (je ne comprends pas). Avec biti, la négation est irrégulière et soudée : nisam, nisi, nije, nismo, niste, nisu."},
+  {title:"Poser une question", body:"Oui/non : on ajoute \"Je li\" en tête de phrase, ou simplement l'intonation à l'oral. Question ouverte : on utilise un mot interrogatif — tko (qui), što (quoi), gdje (où), kada (quand), zašto (pourquoi), kako (comment), koliko (combien)."},
+  {title:"Relier des idées", body:"i (et), ali (mais), ili (ou), jer (parce que), zato (donc/c'est pourquoi), kad (quand). Ces connecteurs fonctionnent comme en français, en tête de proposition."},
+];
+
+const BUILDER_EXERCISES = [
+  {words:["Ja","sam","iz","Francuske"], fr:"Je suis de France."},
+  {words:["Gdje","je","trajekt"], fr:"Où est le ferry ?"},
+  {words:["Ne","razumijem"], fr:"Je ne comprends pas."},
+  {words:["Koliko","to","košta"], fr:"Combien ça coûte ?"},
+  {words:["Sutra","idemo","na","more"], fr:"Demain nous allons à la mer."},
+  {words:["Volim","veliku","kuću","na","otoku"], fr:"J'aime la grande maison sur l'île."},
+  {words:["Je","li","ovo","vaša","kuća"], fr:"Est-ce votre maison ?"},
+];
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+
+function buildQuiz(){
+  const allWords = VOCAB_CATEGORIES.flatMap(c=>c.words);
+  const pool = shuffle(allWords).slice(0,16);
+  const vocabQ = pool.map(w=>{
+    const distractors = shuffle(allWords.filter(x=>x.fr!==w.fr)).slice(0,3).map(x=>x.fr);
+    const options = shuffle([w.fr, ...distractors]);
+    return {q:`« ${w.hr} » veut dire :`, options, answer:w.fr};
+  });
+  const grammarQ = [
+    {q:"« Idem kući » (je rentre à la maison) — quel cas pour « kući » ?", options:["Nominativ","Dativ","Genitiv","Instrumental"], answer:"Dativ"},
+    {q:"Complète : Ja ___ sretan. (je suis heureux)", options:["sam","si","je","smo"], answer:"sam"},
+    {q:"« Gledam kuću » — « kuću » est au :", options:["Vokativ","Akuzativ","Lokativ","Nominativ"], answer:"Akuzativ"},
+    {q:"Complète : Mi ___ vino. (nous avons du vin)", options:["imam","imaju","imamo","ima"], answer:"imamo"},
+    {q:"« Ja ne razumijem » — où se place « ne » ?", options:["après le verbe","juste avant le verbe","en fin de phrase","il disparaît"], answer:"juste avant le verbe"},
+    {q:"Comment dit-on « je ne suis pas » ?", options:["ne sam","nisam","ne je","nije"], answer:"nisam"},
+    {q:"Quel mot interrogatif pour « pourquoi » ?", options:["kako","zašto","gdje","koliko"], answer:"zašto"},
+    {q:"« velika ___ » (grande maison) — quel genre est kuća ?", options:["masculin","féminin","neutre"], answer:"féminin"},
+    {q:"Futur de ići, 1ère pers. sg. :", options:["idem","ću ići","išao sam","idi"], answer:"ću ići"},
+    {q:"Perfekt (passé) de raditi au masculin singulier :", options:["radim","radit ću","sam radio","radi"], answer:"sam radio"},
+  ];
+  return shuffle([...vocabQ, ...grammarQ]);
+}
+
+/* ================= STATE ================= */
+const state = {
+  section:"vocab",
+  vocab:{ catId:VOCAB_CATEGORIES[0].id, idx:0, flipped:false },
+  grammar:{ tab:"cases" },
+  phrases:{ i:0, pool:[], chosen:[], result:null },
+  quiz:{ questions:null, i:0, selected:null, score:0, done:false },
+};
+function resetBuilder(){
+  const ex = BUILDER_EXERCISES[state.phrases.i];
+  state.phrases.pool = shuffle(ex.words);
+  state.phrases.chosen = [];
+  state.phrases.result = null;
+}
+resetBuilder();
+
+const STOPS = [
+  {id:"vocab", place:"Split", label:"Vokabular", icon:"⚓"},
+  {id:"grammar", place:"Hvar", label:"Gramatika", icon:"〰️"},
+  {id:"phrases", place:"Vis", label:"Rečenice", icon:"🧭"},
+  {id:"quiz", place:"Korčula", label:"Kviz", icon:"📍"},
+];
+
+/* ================= RENDER ================= */
+function esc(s){ return String(s).replace(/'/g,"&#39;"); }
+
+function renderRoute(){
+  const el = document.getElementById("route");
+  el.innerHTML = STOPS.map(s=>`
+    <button class="stop ${s.id===state.section?'active':''}" onclick="App.go('${s.id}')">
+      <span class="dot">${s.icon}</span>
+      <span class="stop-place">${s.place}</span>
+      <span class="stop-label">${s.label}</span>
+    </button>`).join("");
+}
+
+function renderVocab(){
+  const cat = VOCAB_CATEGORIES.find(c=>c.id===state.vocab.catId);
+  const word = cat.words[state.vocab.idx];
+  return `
+    <div class="chips">
+      ${VOCAB_CATEGORIES.map(c=>`<button class="chip ${c.id===cat.id?'active':''}" onclick="App.setCat('${c.id}')">${c.icon} ${c.label}</button>`).join("")}
+    </div>
+    <button class="flashcard ${state.vocab.flipped?'flipped':''}" onclick="App.flip()">
+      <span class="fc-label">${state.vocab.flipped?'français':'hrvatski'}</span>
+      <span class="fc-word">${state.vocab.flipped?word.fr:word.hr}</span>
+      <span class="fc-hint">Touche pour retourner</span>
+    </button>
+    <div class="nav-row">
+      <button class="round-btn" onclick="App.vocabNav(-1)">←</button>
+      <span class="count">${state.vocab.idx+1} / ${cat.words.length}</span>
+      <button class="round-btn" onclick="App.vocabNav(1)">→</button>
+    </div>`;
+}
+
+function renderGrammar(){
+  const tabs = [["cases","Les 7 cas"],["verbs","Verbes"],["tenses","Temps"],["adj","Adjectifs"]];
+  const tabsHtml = `<div class="chips">${tabs.map(([id,label])=>`<button class="chip g ${state.grammar.tab===id?'active':''}" onclick="App.setGTab('${id}')">${label}</button>`).join("")}</div>`;
+  let body = "";
+  if(state.grammar.tab==="cases"){
+    body = `<p class="card-use" style="margin-bottom:14px;">Déclinaison du mot <em>kuća</em> (maison) — utile pour le vocabulaire immobilier.</p>` +
+      CASES.map(c=>`
+        <div class="card">
+          <div class="row-between"><span class="card-title">${c.name}</span><span class="mono" style="font-weight:600;">${c.kuca}</span></div>
+          <p class="card-use">${c.use}</p>
+          <p class="card-ex">${c.ex} <span>— ${c.exFr}</span></p>
+        </div>`).join("");
+  } else if(state.grammar.tab==="verbs"){
+    body = `<p class="card-use" style="margin-bottom:14px;">${VERB_GROUPS_NOTE}</p>` +
+      VERBS.map(v=>`
+        <div class="card">
+          <span class="card-title">${v.inf}</span>
+          <div class="conj-grid">
+            ${v.rows.map(([p,f])=>`<div class="conj-row"><span>${p}</span><span>${f}</span></div>`).join("")}
+          </div>
+        </div>`).join("") + `<div class="note-box">${ASPECT_NOTE}</div>`;
+  } else if(state.grammar.tab==="tenses"){
+    body = [TENSES.perfekt, TENSES.futur].map(t=>`
+      <div class="card">
+        <span class="card-title">${t.title}</span>
+        <p class="card-use">${t.note}</p>
+        <p class="card-ex" style="opacity:.7">${t.example}</p>
+        <div style="margin-top:8px;">
+          ${t.rows.map(([p,f])=>`<div class="conj-row"><span>${p}</span><span style="text-align:right">${f}</span></div>`).join("")}
+        </div>
+      </div>`).join("");
+  } else if(state.grammar.tab==="adj"){
+    body = `<p class="card-use" style="margin-bottom:14px;">${ADJECTIVES.note}</p>
+      <div class="card">
+        ${ADJECTIVES.rows.map(([genre,ex,tr])=>`
+          <div class="conj-row" style="align-items:baseline;">
+            <span style="width:70px; text-transform:uppercase; font-size:11px;" class="mono">${genre}</span>
+            <span style="font-family:'Fraunces',serif; font-weight:600; flex:1; text-align:left; padding-left:10px;">${ex}</span>
+            <span style="font-style:italic; opacity:.6; font-size:12px;">${tr}</span>
+          </div>`).join("")}
+      </div>`;
+  }
+  return tabsHtml + body;
+}
+
+function renderPhrases(){
+  const ex = BUILDER_EXERCISES[state.phrases.i];
+  const rulesHtml = SENTENCE_RULES.map(r=>`
+    <div class="p-note">
+      <span class="card-title">${r.title}</span>
+      <p class="card-use">${r.body}</p>
+    </div>`).join("");
+
+  const chosenHtml = state.phrases.chosen.length
+    ? state.phrases.chosen.map((w,i)=>`<button class="word-chip chosen" onclick="App.removeChosen(${i})">${w}</button>`).join("")
+    : `<span class="builder-empty">Touche les mots ci-dessous, dans l'ordre.</span>`;
+  const poolHtml = state.phrases.pool.map((w,i)=>`<button class="word-chip pool" onclick="App.pickWord(${i})">${w}</button>`).join("");
+
+  let footer = "";
+  if(state.phrases.result===null){
+    footer = `<button class="btn btn-wine" ${state.phrases.pool.length>0?'disabled':''} onclick="App.checkPhrase()">Vérifier</button>`;
+  } else {
+    footer = `<span class="${state.phrases.result?'result-ok':'result-ko'}">
+        ${state.phrases.result ? '✓ Točno ! Correct.' : '✕ Pas tout à fait — réponse : '+ex.words.join(' ')}
+      </span>
+      <button class="round-btn" style="width:34px;height:34px;margin-left:10px;" onclick="App.resetPhrase()">↻</button>`;
+  }
+
+  return `
+    ${rulesHtml}
+    <p class="mono" style="font-size:11px; text-transform:uppercase; opacity:.5; margin:18px 0 8px;">Assemble la phrase — ${state.phrases.i+1} / ${BUILDER_EXERCISES.length}</p>
+    <div class="card">
+      <p class="card-use" style="margin-bottom:10px;">${ex.fr}</p>
+      <div class="builder-target">${chosenHtml}</div>
+      <div class="builder-pool">${poolHtml}</div>
+      <div style="display:flex; align-items:center;">${footer}</div>
+    </div>
+    <div class="nav-row">
+      <button class="round-btn" onclick="App.phraseNav(-1)">←</button>
+      <span></span>
+      <button class="round-btn" onclick="App.phraseNav(1)">→</button>
+    </div>`;
+}
+
+function renderQuiz(){
+  if(!state.quiz.questions){ state.quiz.questions = buildQuiz(); }
+  const qz = state.quiz;
+  if(qz.done){
+    const pct = qz.score/qz.questions.length;
+    return `
+      <div class="quiz-end">
+        <div style="font-size:34px;">🚢</div>
+        <div class="score">${qz.score} / ${qz.questions.length}</div>
+        <p style="opacity:.7;">${pct>0.75 ? "Odlično! Tu es prêt·e à embarquer." : "Bien joué — encore un peu d'entraînement avant le prochain trajekt."}</p>
+        <button class="btn btn-wine" onclick="App.restartQuiz()">↻ Recommencer</button>
+      </div>`;
+  }
+  const q = qz.questions[qz.i];
+  const opts = q.options.map(opt=>{
+    let cls="opt";
+    if(qz.selected){
+      if(opt===q.answer) cls+=" correct";
+      else if(opt===qz.selected) cls+=" wrong";
+    }
+    return `<button class="${cls}" onclick="App.answer('${esc(opt)}')">
+        <span>${opt}</span>
+        ${qz.selected && opt===q.answer ? '<span>✓</span>' : ''}
+        ${qz.selected && opt===qz.selected && opt!==q.answer ? '<span>✕</span>' : ''}
+      </button>`;
+  }).join("");
+  return `
+    <div class="q-meta"><span>Question ${qz.i+1} / ${qz.questions.length}</span><span>Score : ${qz.score}</span></div>
+    <p class="q-text">${q.q}</p>
+    ${opts}
+    ${qz.selected ? `<button class="btn btn-teal" style="margin-top:10px;" onclick="App.nextQuiz()">Suivant →</button>` : ""}`;
+}
+
+function render(){
+  renderRoute();
+  const main = document.getElementById("main");
+  if(state.section==="vocab") main.innerHTML = renderVocab();
+  else if(state.section==="grammar") main.innerHTML = renderGrammar();
+  else if(state.section==="phrases") main.innerHTML = renderPhrases();
+  else if(state.section==="quiz") main.innerHTML = renderQuiz();
+}
+
+/* ================= ACTIONS ================= */
+const App = {
+  go(id){ state.section=id; render(); },
+  setCat(id){ state.vocab.catId=id; state.vocab.idx=0; state.vocab.flipped=false; render(); },
+  flip(){ state.vocab.flipped=!state.vocab.flipped; render(); },
+  vocabNav(dir){
+    const cat = VOCAB_CATEGORIES.find(c=>c.id===state.vocab.catId);
+    state.vocab.idx = (state.vocab.idx+dir+cat.words.length)%cat.words.length;
+    state.vocab.flipped=false;
+    render();
+  },
+  setGTab(id){ state.grammar.tab=id; render(); },
+  pickWord(poolIdx){
+    if(state.phrases.result!==null) return;
+    const w = state.phrases.pool[poolIdx];
+    state.phrases.chosen.push(w);
+    state.phrases.pool.splice(poolIdx,1);
+    render();
+  },
+  removeChosen(idx){
+    if(state.phrases.result!==null) return;
+    const w = state.phrases.chosen[idx];
+    state.phrases.pool.push(w);
+    state.phrases.chosen.splice(idx,1);
+    render();
+  },
+  checkPhrase(){
+    const ex = BUILDER_EXERCISES[state.phrases.i];
+    state.phrases.result = state.phrases.chosen.join(" ")===ex.words.join(" ");
+    render();
+  },
+  resetPhrase(){ resetBuilder(); render(); },
+  phraseNav(dir){
+    state.phrases.i = (state.phrases.i+dir+BUILDER_EXERCISES.length)%BUILDER_EXERCISES.length;
+    resetBuilder();
+    render();
+  },
+  answer(opt){
+    const qz = state.quiz;
+    if(qz.selected) return;
+    qz.selected = opt;
+    if(opt===qz.questions[qz.i].answer) qz.score++;
+    render();
+  },
+  nextQuiz(){
+    const qz = state.quiz;
+    if(qz.i+1>=qz.questions.length){ qz.done=true; }
+    else { qz.i++; qz.selected=null; }
+    render();
+  },
+  restartQuiz(){
+    state.quiz = {questions:buildQuiz(), i:0, selected:null, score:0, done:false};
+    render();
+  },
+};
+
+render();
+
+/* ================= PWA install hint + service worker ================= */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+if (isIOS && !isStandalone) {
+  setTimeout(()=>document.getElementById("installBanner").classList.add("show"), 1200);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+PUT DO OTOKA — installer l'appli sur iPhone (sans ordinateur)
+=================================================================
+
+Tout se fait depuis Safari + l'app Fichiers, aucun ordinateur requis.
+
+CONTENU DU ZIP (5 fichiers, à plat, pas de dossier) :
+  index.html, manifest.json, sw.js, icon-192.png, icon-512.png
+
+ÉTAPE 1 — Dézipper avec l'app Fichiers
+-----------------------------------------------------------------
+1. Télécharge put-do-otoka-pwa.zip (déjà fait si tu l'as reçu ici).
+2. Ouvre l'app Fichiers, va dans "Téléchargements".
+3. Touche le fichier .zip : iOS l'extrait automatiquement dans un
+   nouveau dossier "put-do-otoka-pwa".
+
+ÉTAPE 2 — Créer un compte GitHub (si tu n'en as pas)
+-----------------------------------------------------------------
+1. Dans Safari, va sur github.com/signup
+2. Crée un compte gratuit (email + mot de passe).
+
+ÉTAPE 3 — Créer un repository
+-----------------------------------------------------------------
+1. Sur github.com, touche le "+" en haut à droite > "New repository".
+2. Nom : put-do-otoka (ou ce que tu veux).
+3. Laisse "Public" coché. Ne coche pas "Add a README".
+4. Touche "Create repository".
+
+ÉTAPE 4 — Uploader les 5 fichiers
+-----------------------------------------------------------------
+1. Sur la page du repository, touche "Add file" > "Upload files".
+2. Touche "choose your files" (ou la zone grise).
+3. Ça ouvre le sélecteur — va dans Fichiers > Téléchargements >
+   put-do-otoka-pwa, et sélectionne les 5 fichiers en même temps
+   (appui long puis touche chaque fichier pour les sélectionner tous).
+4. Valide, attends que les 5 fichiers apparaissent dans la liste.
+5. Descends en bas, touche "Commit changes".
+
+ÉTAPE 5 — Activer GitHub Pages
+-----------------------------------------------------------------
+1. Sur la page du repository, touche "Settings".
+2. Dans le menu de gauche, touche "Pages".
+3. Sous "Branch", choisis "main" et le dossier "/ (root)", touche "Save".
+4. Attends 1-2 minutes, puis recharge la page : une adresse apparaît,
+   du type https://ton-nom-utilisateur.github.io/put-do-otoka/
+
+ÉTAPE 6 — Installer l'appli sur ton iPhone
+-----------------------------------------------------------------
+1. Ouvre cette adresse dans Safari (important : Safari, pas Chrome).
+2. Touche le bouton Partager (carré avec flèche vers le haut).
+3. Fais défiler, touche "Sur l'écran d'accueil" > "Ajouter".
+
+L'icône "Put do otoka" apparaît sur ton écran d'accueil. Elle s'ouvre
+en plein écran, sans barre Safari, et fonctionne même hors-ligne après
+la première ouverture.
+
+Pour mettre à jour le contenu plus tard : reviens sur github.com dans
+Safari, ouvre ton repository, touche le fichier à changer, "Edit" (le
+crayon), modifie, "Commit changes". L'appli sur ton iPhone se mettra
+à jour automatiquement à la prochaine ouverture avec connexion.
