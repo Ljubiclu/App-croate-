@@ -32,12 +32,12 @@
   .route::before{content:""; position:absolute; left:20px; right:20px; top:18px; height:1px;
     background-image:repeating-linear-gradient(to right, var(--stone) 0 6px, transparent 6px 12px);}
   .stop{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; cursor:pointer; padding:0; flex:1;}
-  .dot{width:38px; height:38px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-size:16px;
+  .dot{width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-size:13px;
     background:var(--limestone); border:2px solid var(--stone); transition:transform .15s ease;}
   .stop.active .dot{background:var(--wine); border-color:var(--wine); transform:scale(1.1); color:var(--limestone);}
-  .stop-place{font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--stone);}
+  .stop-place{font-family:'IBM Plex Mono',monospace; font-size:9px; text-transform:uppercase; letter-spacing:.03em; color:var(--stone); text-align:center;}
   .stop.active .stop-place{color:var(--wine);}
-  .stop-label{font-size:11px; color:var(--stone);}
+  .stop-label{font-size:10px; color:var(--stone); text-align:center;}
   .stop.active .stop-label{color:var(--ink); font-weight:600;}
   main{background:#fff; border:1px solid rgba(124,147,160,.2); border-radius:20px; padding:22px;}
   footer{text-align:center; font-size:11px; opacity:.4; margin-top:26px;}
@@ -215,6 +215,2149 @@ const BUILDER_EXERCISES = [
   {words:["Je","li","ovo","vaša","kuća"], fr:"Est-ce votre maison ?"},
 ];
 
+const PHRASEBOOK = [
+  {
+    "id": "salutations",
+    "label": "Salutations et politesse",
+    "icon": "👋",
+    "phrases": [
+      {
+        "hr": "Bok!",
+        "fr": "Salut !"
+      },
+      {
+        "hr": "Dobar dan.",
+        "fr": "Bonjour (journée)."
+      },
+      {
+        "hr": "Dobro jutro.",
+        "fr": "Bonjour (matin)."
+      },
+      {
+        "hr": "Dobra večer.",
+        "fr": "Bonsoir."
+      },
+      {
+        "hr": "Laku noć.",
+        "fr": "Bonne nuit."
+      },
+      {
+        "hr": "Kako si?",
+        "fr": "Comment vas-tu ?"
+      },
+      {
+        "hr": "Kako ste?",
+        "fr": "Comment allez-vous ? (poli)"
+      },
+      {
+        "hr": "Dobro sam.",
+        "fr": "Je vais bien."
+      },
+      {
+        "hr": "Nisam loše.",
+        "fr": "Je ne vais pas mal."
+      },
+      {
+        "hr": "A ti?",
+        "fr": "Et toi ?"
+      },
+      {
+        "hr": "Hvala.",
+        "fr": "Merci."
+      },
+      {
+        "hr": "Hvala lijepa.",
+        "fr": "Merci beaucoup."
+      },
+      {
+        "hr": "Puno hvala.",
+        "fr": "Merci beaucoup (insistant)."
+      },
+      {
+        "hr": "Molim.",
+        "fr": "De rien / s'il vous plaît / pardon ?"
+      },
+      {
+        "hr": "Molim te.",
+        "fr": "S'il te plaît."
+      },
+      {
+        "hr": "Molim vas.",
+        "fr": "S'il vous plaît (poli)."
+      },
+      {
+        "hr": "Nema problema.",
+        "fr": "Pas de problème."
+      },
+      {
+        "hr": "Nema veze.",
+        "fr": "Ce n'est pas grave."
+      },
+      {
+        "hr": "Oprosti.",
+        "fr": "Désolé / excuse-moi."
+      },
+      {
+        "hr": "Oprostite.",
+        "fr": "Excusez-moi."
+      },
+      {
+        "hr": "Vidimo se.",
+        "fr": "On se voit (à plus tard)."
+      },
+      {
+        "hr": "Doviđenja.",
+        "fr": "Au revoir."
+      },
+      {
+        "hr": "Bok bok.",
+        "fr": "Salut salut (au revoir, familier)."
+      },
+      {
+        "hr": "Sretno!",
+        "fr": "Bonne chance !"
+      },
+      {
+        "hr": "Ugodan dan!",
+        "fr": "Bonne journée !"
+      }
+    ]
+  },
+  {
+    "id": "upoznavanje",
+    "label": "Se présenter",
+    "icon": "🙋",
+    "phrases": [
+      {
+        "hr": "Kako se zoveš?",
+        "fr": "Comment tu t'appelles ?"
+      },
+      {
+        "hr": "Kako se zovete?",
+        "fr": "Comment vous appelez-vous ? (poli)"
+      },
+      {
+        "hr": "Zovem se Marko.",
+        "fr": "Je m'appelle Marko."
+      },
+      {
+        "hr": "Drago mi je.",
+        "fr": "Enchanté(e)."
+      },
+      {
+        "hr": "Odakle si?",
+        "fr": "D'où viens-tu ?"
+      },
+      {
+        "hr": "Ja sam iz Francuske.",
+        "fr": "Je suis de France."
+      },
+      {
+        "hr": "Koliko imaš godina?",
+        "fr": "Quel âge as-tu ?"
+      },
+      {
+        "hr": "Imam trideset godina.",
+        "fr": "J'ai trente ans."
+      },
+      {
+        "hr": "Čime se baviš?",
+        "fr": "Que fais-tu dans la vie ?"
+      },
+      {
+        "hr": "Ja sam analitičar.",
+        "fr": "Je suis analyste."
+      },
+      {
+        "hr": "Gdje živiš?",
+        "fr": "Où habites-tu ?"
+      },
+      {
+        "hr": "Živim u Parizu.",
+        "fr": "J'habite à Paris."
+      },
+      {
+        "hr": "Jesi li oženjen/udana?",
+        "fr": "Es-tu marié(e) ?"
+      },
+      {
+        "hr": "Imam obitelj.",
+        "fr": "J'ai une famille."
+      },
+      {
+        "hr": "Govoriš li engleski?",
+        "fr": "Parles-tu anglais ?"
+      },
+      {
+        "hr": "Malo govorim hrvatski.",
+        "fr": "Je parle un peu croate."
+      },
+      {
+        "hr": "Učim hrvatski jezik.",
+        "fr": "J'apprends le croate."
+      },
+      {
+        "hr": "Ovo mi je prvi put ovdje.",
+        "fr": "C'est ma première fois ici."
+      },
+      {
+        "hr": "Volim Hrvatsku.",
+        "fr": "J'aime la Croatie."
+      },
+      {
+        "hr": "Kako ti se sviđa ovdje?",
+        "fr": "Comment tu trouves ça ici ?"
+      },
+      {
+        "hr": "Jako mi se sviđa.",
+        "fr": "Ça me plaît beaucoup."
+      },
+      {
+        "hr": "Nadam se da ćemo se opet vidjeti.",
+        "fr": "J'espère qu'on se reverra."
+      },
+      {
+        "hr": "Ovo je moj prijatelj.",
+        "fr": "Voici mon ami."
+      },
+      {
+        "hr": "Ovo je moja obitelj.",
+        "fr": "Voici ma famille."
+      },
+      {
+        "hr": "Bilo mi je drago upoznati te.",
+        "fr": "J'ai été content(e) de te rencontrer."
+      }
+    ]
+  },
+  {
+    "id": "trajekt",
+    "label": "Voyage & ferries",
+    "icon": "⛴",
+    "phrases": [
+      {
+        "hr": "Gdje je luka?",
+        "fr": "Où est le port ?"
+      },
+      {
+        "hr": "Kada polazi trajekt?",
+        "fr": "Quand part le ferry ?"
+      },
+      {
+        "hr": "Koliko traje putovanje?",
+        "fr": "Combien de temps dure le trajet ?"
+      },
+      {
+        "hr": "Trebam kartu za Hvar.",
+        "fr": "J'ai besoin d'un billet pour Hvar."
+      },
+      {
+        "hr": "Je li ovo trajekt za Split?",
+        "fr": "Est-ce le ferry pour Split ?"
+      },
+      {
+        "hr": "Gdje mogu kupiti kartu?",
+        "fr": "Où puis-je acheter un billet ?"
+      },
+      {
+        "hr": "Koliko košta karta?",
+        "fr": "Combien coûte le billet ?"
+      },
+      {
+        "hr": "Ima li mjesta za automobil?",
+        "fr": "Y a-t-il de la place pour une voiture ?"
+      },
+      {
+        "hr": "Trajekt kasni.",
+        "fr": "Le ferry est en retard."
+      },
+      {
+        "hr": "Kada stižemo?",
+        "fr": "Quand arrivons-nous ?"
+      },
+      {
+        "hr": "Gdje je pristanište?",
+        "fr": "Où est l'embarcadère ?"
+      },
+      {
+        "hr": "Ovo je moj prtljag.",
+        "fr": "Voici mes bagages."
+      },
+      {
+        "hr": "Imam rezervaciju.",
+        "fr": "J'ai une réservation."
+      },
+      {
+        "hr": "Vozni red je promijenjen.",
+        "fr": "L'horaire a changé."
+      },
+      {
+        "hr": "Sljedeći trajekt polazi u pet.",
+        "fr": "Le prochain ferry part à cinq heures."
+      },
+      {
+        "hr": "Je li more mirno danas?",
+        "fr": "La mer est-elle calme aujourd'hui ?"
+      },
+      {
+        "hr": "Osjećam se pomalo bolesno.",
+        "fr": "Je me sens un peu malade (mal de mer)."
+      },
+      {
+        "hr": "Gdje je čekaonica?",
+        "fr": "Où est la salle d'attente ?"
+      },
+      {
+        "hr": "Moram presjesti u Splitu.",
+        "fr": "Je dois changer à Split."
+      },
+      {
+        "hr": "Otok je prekrasan.",
+        "fr": "L'île est magnifique."
+      },
+      {
+        "hr": "Koliko je otoka blizu?",
+        "fr": "Combien d'îles sont proches ?"
+      },
+      {
+        "hr": "Vjetar je jak danas.",
+        "fr": "Le vent est fort aujourd'hui."
+      },
+      {
+        "hr": "Kapetan je najavio kašnjenje.",
+        "fr": "Le capitaine a annoncé un retard."
+      },
+      {
+        "hr": "Gdje mogu ostaviti auto?",
+        "fr": "Où puis-je laisser la voiture ?"
+      },
+      {
+        "hr": "Uživam u putovanju brodom.",
+        "fr": "J'aime voyager en bateau."
+      }
+    ]
+  },
+  {
+    "id": "prijevoz",
+    "label": "Transports en ville",
+    "icon": "🚌",
+    "phrases": [
+      {
+        "hr": "Gdje je autobusni kolodvor?",
+        "fr": "Où est la gare routière ?"
+      },
+      {
+        "hr": "Koji autobus ide do centra?",
+        "fr": "Quel bus va au centre-ville ?"
+      },
+      {
+        "hr": "Koliko košta karta za autobus?",
+        "fr": "Combien coûte le ticket de bus ?"
+      },
+      {
+        "hr": "Kada dolazi sljedeći autobus?",
+        "fr": "Quand arrive le prochain bus ?"
+      },
+      {
+        "hr": "Gdje mogu uzeti taksi?",
+        "fr": "Où puis-je prendre un taxi ?"
+      },
+      {
+        "hr": "Molim vas, do centra grada.",
+        "fr": "Au centre-ville, s'il vous plaît (au chauffeur)."
+      },
+      {
+        "hr": "Koliko će koštati vožnja?",
+        "fr": "Combien coûtera la course ?"
+      },
+      {
+        "hr": "Možete li stati ovdje?",
+        "fr": "Pouvez-vous vous arrêter ici ?"
+      },
+      {
+        "hr": "Iznajmljujem auto.",
+        "fr": "Je loue une voiture."
+      },
+      {
+        "hr": "Gdje je najbliža benzinska postaja?",
+        "fr": "Où est la station-service la plus proche ?"
+      },
+      {
+        "hr": "Treba mi karta za vlak.",
+        "fr": "J'ai besoin d'un billet de train."
+      },
+      {
+        "hr": "S kojeg perona polazi vlak?",
+        "fr": "De quel quai part le train ?"
+      },
+      {
+        "hr": "Vlak kasni deset minuta.",
+        "fr": "Le train a dix minutes de retard."
+      },
+      {
+        "hr": "Gdje je izlaz?",
+        "fr": "Où est la sortie ?"
+      },
+      {
+        "hr": "Parking je zabranjen ovdje.",
+        "fr": "Le stationnement est interdit ici."
+      },
+      {
+        "hr": "Ima li ovdje parkiralište?",
+        "fr": "Y a-t-il un parking ici ?"
+      },
+      {
+        "hr": "Cesta je zatvorena.",
+        "fr": "La route est fermée."
+      },
+      {
+        "hr": "Koliko je daleko aerodrom?",
+        "fr": "À quelle distance est l'aéroport ?"
+      },
+      {
+        "hr": "Moram uhvatiti let u sedam.",
+        "fr": "Je dois attraper un vol à sept heures."
+      },
+      {
+        "hr": "Gdje mogu unajmiti bicikl?",
+        "fr": "Où puis-je louer un vélo ?"
+      },
+      {
+        "hr": "Je li sigurno voziti bicikl ovdje?",
+        "fr": "Est-ce sûr de faire du vélo ici ?"
+      },
+      {
+        "hr": "Cesta je vrlo strma.",
+        "fr": "La route est très raide."
+      },
+      {
+        "hr": "Treba mi pomoć s prtljagom.",
+        "fr": "J'ai besoin d'aide avec les bagages."
+      },
+      {
+        "hr": "Gdje se nalazi informativni pult?",
+        "fr": "Où se trouve le comptoir d'information ?"
+      },
+      {
+        "hr": "Hvala na vožnji.",
+        "fr": "Merci pour le trajet."
+      }
+    ]
+  },
+  {
+    "id": "restoran",
+    "label": "Au restaurant",
+    "icon": "🍽",
+    "phrases": [
+      {
+        "hr": "Stol za dvoje, molim.",
+        "fr": "Une table pour deux, s'il vous plaît."
+      },
+      {
+        "hr": "Imate li slobodan stol?",
+        "fr": "Avez-vous une table de libre ?"
+      },
+      {
+        "hr": "Mogu li dobiti jelovnik?",
+        "fr": "Puis-je avoir le menu ?"
+      },
+      {
+        "hr": "Što preporučujete?",
+        "fr": "Que recommandez-vous ?"
+      },
+      {
+        "hr": "Ja bih naručio/la ribu.",
+        "fr": "Je voudrais commander du poisson."
+      },
+      {
+        "hr": "Jeste li vegetarijanci prijateljski nastrojeni?",
+        "fr": "Avez-vous des options végétariennes ?"
+      },
+      {
+        "hr": "Ovo je jako ukusno.",
+        "fr": "C'est très délicieux."
+      },
+      {
+        "hr": "Molim vas, malo soli.",
+        "fr": "Un peu de sel, s'il vous plaît."
+      },
+      {
+        "hr": "Nemam alergiju na orašaste plodove.",
+        "fr": "Je n'ai pas d'allergie aux fruits à coque."
+      },
+      {
+        "hr": "Alergičan sam na gluten.",
+        "fr": "Je suis allergique au gluten."
+      },
+      {
+        "hr": "Možemo li dobiti još kruha?",
+        "fr": "Pouvons-nous avoir plus de pain ?"
+      },
+      {
+        "hr": "Čašu vina, molim.",
+        "fr": "Un verre de vin, s'il vous plaît."
+      },
+      {
+        "hr": "Za piće, vodu molim.",
+        "fr": "Pour boire, de l'eau s'il vous plaît."
+      },
+      {
+        "hr": "Bez leda, hvala.",
+        "fr": "Sans glaçons, merci."
+      },
+      {
+        "hr": "Račun, molim.",
+        "fr": "L'addition, s'il vous plaît."
+      },
+      {
+        "hr": "Možemo li platiti karticom?",
+        "fr": "Pouvons-nous payer par carte ?"
+      },
+      {
+        "hr": "Je li napojnica uključena?",
+        "fr": "Le pourboire est-il inclus ?"
+      },
+      {
+        "hr": "Hrana je bila izvrsna.",
+        "fr": "Le repas était excellent."
+      },
+      {
+        "hr": "Konoba je vrlo ugodna.",
+        "fr": "La taverne est très agréable."
+      },
+      {
+        "hr": "Kakav je specijalitet kuće?",
+        "fr": "Quelle est la spécialité de la maison ?"
+      },
+      {
+        "hr": "Ovo jelo je preslano.",
+        "fr": "Ce plat est trop salé."
+      },
+      {
+        "hr": "Možete li ovo pripremiti bez luka?",
+        "fr": "Pouvez-vous préparer ça sans oignon ?"
+      },
+      {
+        "hr": "Trebamo još jednu stolicu.",
+        "fr": "Nous avons besoin d'une chaise de plus."
+      },
+      {
+        "hr": "Rezervirao/la sam stol na ime Dupont.",
+        "fr": "J'ai réservé une table au nom de Dupont."
+      },
+      {
+        "hr": "Doviđenja i hvala na svemu.",
+        "fr": "Au revoir et merci pour tout."
+      }
+    ]
+  },
+  {
+    "id": "kafic",
+    "label": "Au café / boissons",
+    "icon": "☕",
+    "phrases": [
+      {
+        "hr": "Jednu kavu, molim.",
+        "fr": "Un café, s'il vous plaît."
+      },
+      {
+        "hr": "Kavu s mlijekom, molim.",
+        "fr": "Un café au lait, s'il vous plaît."
+      },
+      {
+        "hr": "Crna kava bez šećera.",
+        "fr": "Café noir sans sucre."
+      },
+      {
+        "hr": "Imate li čaj?",
+        "fr": "Avez-vous du thé ?"
+      },
+      {
+        "hr": "Mogu li dobiti čašu vode?",
+        "fr": "Puis-je avoir un verre d'eau ?"
+      },
+      {
+        "hr": "Ovo pivo je jako hladno.",
+        "fr": "Cette bière est très fraîche."
+      },
+      {
+        "hr": "Domaće vino, molim.",
+        "fr": "Du vin local, s'il vous plaît."
+      },
+      {
+        "hr": "Koje vino preporučujete?",
+        "fr": "Quel vin recommandez-vous ?"
+      },
+      {
+        "hr": "Živjeli!",
+        "fr": "Santé !"
+      },
+      {
+        "hr": "Još jednu turu, molim.",
+        "fr": "Encore une tournée, s'il vous plaît."
+      },
+      {
+        "hr": "Ovo je odličan espresso.",
+        "fr": "C'est un excellent espresso."
+      },
+      {
+        "hr": "Imate li sok od naranče?",
+        "fr": "Avez-vous du jus d'orange ?"
+      },
+      {
+        "hr": "Bez šećera, hvala.",
+        "fr": "Sans sucre, merci."
+      },
+      {
+        "hr": "Terasa je vrlo ugodna.",
+        "fr": "La terrasse est très agréable."
+      },
+      {
+        "hr": "Sjedimo vani.",
+        "fr": "On s'assoit dehors."
+      },
+      {
+        "hr": "Ima li ovdje wifi?",
+        "fr": "Y a-t-il du wifi ici ?"
+      },
+      {
+        "hr": "Koja je lozinka za wifi?",
+        "fr": "Quel est le mot de passe wifi ?"
+      },
+      {
+        "hr": "Ovaj kafić je jako ugodan.",
+        "fr": "Ce café est très agréable."
+      },
+      {
+        "hr": "Popit ćemo nešto poslije.",
+        "fr": "On boira quelque chose après."
+      },
+      {
+        "hr": "To je na moj račun.",
+        "fr": "C'est pour moi (j'invite)."
+      },
+      {
+        "hr": "Hvala, ali ja častim.",
+        "fr": "Merci, mais c'est moi qui invite."
+      },
+      {
+        "hr": "Nazdravimo za prijateljstvo!",
+        "fr": "Trinquons à l'amitié !"
+      },
+      {
+        "hr": "Volio/voljela bih čašu ružičastog vina.",
+        "fr": "J'aimerais un verre de vin rosé."
+      },
+      {
+        "hr": "Rakija je jako jaka.",
+        "fr": "La rakija est très forte."
+      },
+      {
+        "hr": "Polako, molim te.",
+        "fr": "Doucement, s'il te plaît."
+      }
+    ]
+  },
+  {
+    "id": "kupovina",
+    "label": "Achats",
+    "icon": "🛍",
+    "phrases": [
+      {
+        "hr": "Koliko ovo košta?",
+        "fr": "Combien ça coûte ?"
+      },
+      {
+        "hr": "Je li ovo na sniženju?",
+        "fr": "Est-ce en solde ?"
+      },
+      {
+        "hr": "Imate li veći broj?",
+        "fr": "Avez-vous une taille plus grande ?"
+      },
+      {
+        "hr": "Mogu li ovo probati?",
+        "fr": "Puis-je essayer ça ?"
+      },
+      {
+        "hr": "Gdje je garderoba?",
+        "fr": "Où est la cabine d'essayage ?"
+      },
+      {
+        "hr": "Ovo mi je premalo.",
+        "fr": "C'est trop petit pour moi."
+      },
+      {
+        "hr": "Ovo mi je preveliko.",
+        "fr": "C'est trop grand pour moi."
+      },
+      {
+        "hr": "Imate li ovo u drugoj boji?",
+        "fr": "L'avez-vous dans une autre couleur ?"
+      },
+      {
+        "hr": "Uzet ću ovo.",
+        "fr": "Je vais prendre ça."
+      },
+      {
+        "hr": "Mogu li platiti gotovinom?",
+        "fr": "Puis-je payer en espèces ?"
+      },
+      {
+        "hr": "Prihvaćate li kartice?",
+        "fr": "Acceptez-vous les cartes ?"
+      },
+      {
+        "hr": "Trebam račun, molim.",
+        "fr": "J'ai besoin d'un reçu, s'il vous plaît."
+      },
+      {
+        "hr": "To je preskupo.",
+        "fr": "C'est trop cher."
+      },
+      {
+        "hr": "Imate li nešto jeftinije?",
+        "fr": "Avez-vous quelque chose de moins cher ?"
+      },
+      {
+        "hr": "Kada radi trgovina?",
+        "fr": "Quand le magasin est-il ouvert ?"
+      },
+      {
+        "hr": "Trgovina je zatvorena nedjeljom.",
+        "fr": "Le magasin est fermé le dimanche."
+      },
+      {
+        "hr": "Tražim suvenir.",
+        "fr": "Je cherche un souvenir."
+      },
+      {
+        "hr": "Ovo je ručno rađeno.",
+        "fr": "C'est fait main."
+      },
+      {
+        "hr": "Mogu li dobiti popust?",
+        "fr": "Puis-je avoir une réduction ?"
+      },
+      {
+        "hr": "Je li ovo lokalni proizvod?",
+        "fr": "Est-ce un produit local ?"
+      },
+      {
+        "hr": "Trebam vrećicu, molim.",
+        "fr": "J'ai besoin d'un sac, s'il vous plaît."
+      },
+      {
+        "hr": "Ne, hvala, samo gledam.",
+        "fr": "Non merci, je regarde seulement."
+      },
+      {
+        "hr": "Mogu li vratiti ovaj artikl?",
+        "fr": "Puis-je retourner cet article ?"
+      },
+      {
+        "hr": "Imate li potvrdu o kupnji?",
+        "fr": "Avez-vous la preuve d'achat ?"
+      },
+      {
+        "hr": "Hvala na pomoći.",
+        "fr": "Merci pour l'aide."
+      }
+    ]
+  },
+  {
+    "id": "nekretnina",
+    "label": "Logement / immobilier",
+    "icon": "🏠",
+    "phrases": [
+      {
+        "hr": "Tražim nekretninu na otoku.",
+        "fr": "Je cherche un bien immobilier sur une île."
+      },
+      {
+        "hr": "Koja je cijena kuće?",
+        "fr": "Quel est le prix de la maison ?"
+      },
+      {
+        "hr": "Koliko kvadrata ima kuća?",
+        "fr": "Quelle est la superficie de la maison (m²) ?"
+      },
+      {
+        "hr": "Ima li kuća pogled na more?",
+        "fr": "La maison a-t-elle vue sur la mer ?"
+      },
+      {
+        "hr": "Je li zemljište uknjiženo?",
+        "fr": "Le terrain est-il enregistré au cadastre ?"
+      },
+      {
+        "hr": "Trebam bilježnika za ugovor.",
+        "fr": "J'ai besoin d'un notaire pour le contrat."
+      },
+      {
+        "hr": "Tko je vlasnik nekretnine?",
+        "fr": "Qui est le propriétaire du bien ?"
+      },
+      {
+        "hr": "Kada je kuća sagrađena?",
+        "fr": "Quand la maison a-t-elle été construite ?"
+      },
+      {
+        "hr": "Postoji li vrt?",
+        "fr": "Y a-t-il un jardin ?"
+      },
+      {
+        "hr": "Ima li garažu?",
+        "fr": "A-t-elle un garage ?"
+      },
+      {
+        "hr": "Koliko soba ima kuća?",
+        "fr": "Combien de pièces a la maison ?"
+      },
+      {
+        "hr": "Je li ovo useljivo odmah?",
+        "fr": "Est-ce habitable immédiatement ?"
+      },
+      {
+        "hr": "Trebamo li dozvolu za obnovu?",
+        "fr": "Avons-nous besoin d'un permis pour la rénovation ?"
+      },
+      {
+        "hr": "Kolika je mjesečna najamnina?",
+        "fr": "Quel est le loyer mensuel ?"
+      },
+      {
+        "hr": "Je li uključen porez?",
+        "fr": "La taxe est-elle incluse ?"
+      },
+      {
+        "hr": "Gdje se nalazi zemljišna knjiga?",
+        "fr": "Où se trouve le livre foncier ?"
+      },
+      {
+        "hr": "Trebamo procjenu nekretnine.",
+        "fr": "Nous avons besoin d'une estimation du bien."
+      },
+      {
+        "hr": "Kuća treba obnovu.",
+        "fr": "La maison a besoin de rénovation."
+      },
+      {
+        "hr": "Je li voda i struja uključena?",
+        "fr": "L'eau et l'électricité sont-elles incluses ?"
+      },
+      {
+        "hr": "Koliko je udaljena od mora?",
+        "fr": "À quelle distance est-elle de la mer ?"
+      },
+      {
+        "hr": "Volio/voljela bih vidjeti kuću uživo.",
+        "fr": "J'aimerais voir la maison en personne."
+      },
+      {
+        "hr": "Kada možemo potpisati ugovor?",
+        "fr": "Quand pouvons-nous signer le contrat ?"
+      },
+      {
+        "hr": "Trebam prijevod dokumenata.",
+        "fr": "J'ai besoin d'une traduction des documents."
+      },
+      {
+        "hr": "Je li moguće pregovarati o cijeni?",
+        "fr": "Est-il possible de négocier le prix ?"
+      },
+      {
+        "hr": "Ovo je moj san, kuća na otoku.",
+        "fr": "C'est mon rêve, une maison sur une île."
+      }
+    ]
+  },
+  {
+    "id": "smjer",
+    "label": "Directions",
+    "icon": "🧭",
+    "phrases": [
+      {
+        "hr": "Kako doći do centra grada?",
+        "fr": "Comment aller au centre-ville ?"
+      },
+      {
+        "hr": "Je li daleko odavde?",
+        "fr": "Est-ce loin d'ici ?"
+      },
+      {
+        "hr": "Idite ravno naprijed.",
+        "fr": "Allez tout droit."
+      },
+      {
+        "hr": "Skrenite lijevo na sljedećem uglu.",
+        "fr": "Tournez à gauche au prochain coin."
+      },
+      {
+        "hr": "Skrenite desno kod crkve.",
+        "fr": "Tournez à droite près de l'église."
+      },
+      {
+        "hr": "To je odmah iza ugla.",
+        "fr": "C'est juste au coin."
+      },
+      {
+        "hr": "Nalazi se blizu luke.",
+        "fr": "Ça se trouve près du port."
+      },
+      {
+        "hr": "Možete li mi pokazati na karti?",
+        "fr": "Pouvez-vous me montrer sur la carte ?"
+      },
+      {
+        "hr": "Izgubio/la sam se.",
+        "fr": "Je me suis perdu(e)."
+      },
+      {
+        "hr": "Gdje se nalazimo sada?",
+        "fr": "Où sommes-nous maintenant ?"
+      },
+      {
+        "hr": "Koliko je pješice do tamo?",
+        "fr": "Combien de temps à pied jusque là-bas ?"
+      },
+      {
+        "hr": "Je li to na sjeveru ili jugu?",
+        "fr": "Est-ce au nord ou au sud ?"
+      },
+      {
+        "hr": "Prijeđite most i nastavite ravno.",
+        "fr": "Traversez le pont et continuez tout droit."
+      },
+      {
+        "hr": "To je preko puta banke.",
+        "fr": "C'est en face de la banque."
+      },
+      {
+        "hr": "Nalazi se između dva dućana.",
+        "fr": "Ça se trouve entre deux magasins."
+      },
+      {
+        "hr": "Pratite ovu ulicu do kraja.",
+        "fr": "Suivez cette rue jusqu'au bout."
+      },
+      {
+        "hr": "Gdje je najbliža ljekarna?",
+        "fr": "Où est la pharmacie la plus proche ?"
+      },
+      {
+        "hr": "Postoji li ovdje karta grada?",
+        "fr": "Y a-t-il une carte de la ville ici ?"
+      },
+      {
+        "hr": "Možete li me odvesti tamo?",
+        "fr": "Pouvez-vous m'y emmener ?"
+      },
+      {
+        "hr": "Je li ovo ispravan put za plažu?",
+        "fr": "Est-ce le bon chemin pour la plage ?"
+      },
+      {
+        "hr": "Trebate proći kroz staru gradsku jezgru.",
+        "fr": "Vous devez traverser le vieux centre historique."
+      },
+      {
+        "hr": "Ulica je jednosmjerna.",
+        "fr": "La rue est à sens unique."
+      },
+      {
+        "hr": "Idite uzbrdo pa nadesno.",
+        "fr": "Montez la côte puis à droite."
+      },
+      {
+        "hr": "Nalazi se na vrhu brda.",
+        "fr": "Ça se trouve en haut de la colline."
+      },
+      {
+        "hr": "Hvala na uputama.",
+        "fr": "Merci pour les indications."
+      }
+    ]
+  },
+  {
+    "id": "hitno",
+    "label": "Urgences & santé",
+    "icon": "🚑",
+    "phrases": [
+      {
+        "hr": "Trebam liječnika.",
+        "fr": "J'ai besoin d'un médecin."
+      },
+      {
+        "hr": "Gdje je najbliža bolnica?",
+        "fr": "Où est l'hôpital le plus proche ?"
+      },
+      {
+        "hr": "Zovite hitnu pomoć!",
+        "fr": "Appelez les urgences !"
+      },
+      {
+        "hr": "Boli me glava.",
+        "fr": "J'ai mal à la tête."
+      },
+      {
+        "hr": "Boli me trbuh.",
+        "fr": "J'ai mal au ventre."
+      },
+      {
+        "hr": "Osjećam se loše.",
+        "fr": "Je me sens mal."
+      },
+      {
+        "hr": "Imam vrućicu.",
+        "fr": "J'ai de la fièvre."
+      },
+      {
+        "hr": "Alergičan/na sam na penicilin.",
+        "fr": "Je suis allergique à la pénicilline."
+      },
+      {
+        "hr": "Trebam lijek protiv bolova.",
+        "fr": "J'ai besoin d'un antidouleur."
+      },
+      {
+        "hr": "Gdje je najbliža ljekarna?",
+        "fr": "Où est la pharmacie la plus proche ?"
+      },
+      {
+        "hr": "Ozlijedio/la sam se.",
+        "fr": "Je me suis blessé(e)."
+      },
+      {
+        "hr": "Slomio/la sam nogu.",
+        "fr": "Je me suis cassé la jambe."
+      },
+      {
+        "hr": "Treba mi zavoj.",
+        "fr": "J'ai besoin d'un bandage."
+      },
+      {
+        "hr": "Izgubio/la sam putovnicu.",
+        "fr": "J'ai perdu mon passeport."
+      },
+      {
+        "hr": "Netko mi je ukrao novčanik.",
+        "fr": "Quelqu'un m'a volé mon portefeuille."
+      },
+      {
+        "hr": "Nazovite policiju, molim vas.",
+        "fr": "Appelez la police, s'il vous plaît."
+      },
+      {
+        "hr": "Bio je nesreća.",
+        "fr": "Il y a eu un accident."
+      },
+      {
+        "hr": "Trebam pomoć odmah.",
+        "fr": "J'ai besoin d'aide immédiatement."
+      },
+      {
+        "hr": "Je li ovdje sigurno plivati?",
+        "fr": "Est-ce sûr de nager ici ?"
+      },
+      {
+        "hr": "Imam osiguranje za putovanja.",
+        "fr": "J'ai une assurance voyage."
+      },
+      {
+        "hr": "Kamo trebam ići za hitni slučaj?",
+        "fr": "Où dois-je aller en cas d'urgence ?"
+      },
+      {
+        "hr": "Ne osjećam se dobro na moru.",
+        "fr": "Je ne me sens pas bien en mer (mal de mer)."
+      },
+      {
+        "hr": "Trebam recept za ovaj lijek.",
+        "fr": "J'ai besoin d'une ordonnance pour ce médicament."
+      },
+      {
+        "hr": "Molim vas, budite oprezni.",
+        "fr": "Soyez prudent, s'il vous plaît."
+      },
+      {
+        "hr": "Hvala što ste mi pomogli.",
+        "fr": "Merci de m'avoir aidé(e)."
+      }
+    ]
+  },
+  {
+    "id": "novac",
+    "label": "Nombres & argent",
+    "icon": "💶",
+    "phrases": [
+      {
+        "hr": "Koliko to košta ukupno?",
+        "fr": "Combien ça coûte au total ?"
+      },
+      {
+        "hr": "To je dvadeset eura.",
+        "fr": "Ça fait vingt euros."
+      },
+      {
+        "hr": "Imate li sitno?",
+        "fr": "Avez-vous de la monnaie ?"
+      },
+      {
+        "hr": "Nemam sitno.",
+        "fr": "Je n'ai pas de monnaie."
+      },
+      {
+        "hr": "Gdje je najbliži bankomat?",
+        "fr": "Où est le distributeur le plus proche ?"
+      },
+      {
+        "hr": "Mogu li podignuti novac ovdje?",
+        "fr": "Puis-je retirer de l'argent ici ?"
+      },
+      {
+        "hr": "Koji je tečaj eura?",
+        "fr": "Quel est le taux de change de l'euro ?"
+      },
+      {
+        "hr": "Trebam razmijeniti novac.",
+        "fr": "J'ai besoin de changer de l'argent."
+      },
+      {
+        "hr": "Prihvaćate li kreditne kartice?",
+        "fr": "Acceptez-vous les cartes de crédit ?"
+      },
+      {
+        "hr": "Ovo je preskupo za mene.",
+        "fr": "C'est trop cher pour moi."
+      },
+      {
+        "hr": "Možete li mi dati popust?",
+        "fr": "Pouvez-vous me faire une réduction ?"
+      },
+      {
+        "hr": "Koliko je pola cijene?",
+        "fr": "Combien fait la moitié du prix ?"
+      },
+      {
+        "hr": "Sto eura, molim.",
+        "fr": "Cent euros, s'il vous plaît."
+      },
+      {
+        "hr": "Tisuću kuna nekad je bilo puno novca.",
+        "fr": "Mille kunas était autrefois beaucoup d'argent."
+      },
+      {
+        "hr": "Račun je pogrešan.",
+        "fr": "La facture est erronée."
+      },
+      {
+        "hr": "Možete li provjeriti račun?",
+        "fr": "Pouvez-vous vérifier la facture ?"
+      },
+      {
+        "hr": "Ovo je napojnica za vas.",
+        "fr": "Voici le pourboire pour vous."
+      },
+      {
+        "hr": "Koliko iznosi napojnica obično?",
+        "fr": "Combien fait le pourboire habituellement ?"
+      },
+      {
+        "hr": "Platit ću u gotovini.",
+        "fr": "Je paierai en espèces."
+      },
+      {
+        "hr": "Platit ćemo zajedno, na pola.",
+        "fr": "Nous paierons ensemble, moitié-moitié."
+      },
+      {
+        "hr": "To je vrlo povoljna cijena.",
+        "fr": "C'est un prix très avantageux."
+      },
+      {
+        "hr": "Cijene su ovdje više nego kod kuće.",
+        "fr": "Les prix sont plus élevés ici que chez moi."
+      },
+      {
+        "hr": "Jeste li sigurni u taj iznos?",
+        "fr": "Êtes-vous sûr de ce montant ?"
+      },
+      {
+        "hr": "Dajte mi račun s PDV-om.",
+        "fr": "Donnez-moi la facture avec la TVA."
+      },
+      {
+        "hr": "Hvala na transakciji.",
+        "fr": "Merci pour la transaction."
+      }
+    ]
+  },
+  {
+    "id": "vrijeme_sat",
+    "label": "Heure & dates",
+    "icon": "🕒",
+    "phrases": [
+      {
+        "hr": "Koliko je sati?",
+        "fr": "Quelle heure est-il ?"
+      },
+      {
+        "hr": "Sada je podne.",
+        "fr": "Il est midi."
+      },
+      {
+        "hr": "Sastanak je u tri sata.",
+        "fr": "Le rendez-vous est à trois heures."
+      },
+      {
+        "hr": "Koji je danas datum?",
+        "fr": "Quelle est la date d'aujourd'hui ?"
+      },
+      {
+        "hr": "Danas je petak.",
+        "fr": "Aujourd'hui, c'est vendredi."
+      },
+      {
+        "hr": "Sutra je subota.",
+        "fr": "Demain, c'est samedi."
+      },
+      {
+        "hr": "Vidimo se u ponedjeljak.",
+        "fr": "On se voit lundi."
+      },
+      {
+        "hr": "U koliko sati otvara trgovina?",
+        "fr": "À quelle heure ouvre le magasin ?"
+      },
+      {
+        "hr": "Zatvara se u osam navečer.",
+        "fr": "Ça ferme à huit heures du soir."
+      },
+      {
+        "hr": "Koliko dugo traje let?",
+        "fr": "Combien de temps dure le vol ?"
+      },
+      {
+        "hr": "Doći ću za pola sata.",
+        "fr": "J'arriverai dans une demi-heure."
+      },
+      {
+        "hr": "Kasnim deset minuta.",
+        "fr": "J'ai dix minutes de retard."
+      },
+      {
+        "hr": "Rano je ujutro.",
+        "fr": "C'est tôt le matin."
+      },
+      {
+        "hr": "Kasno je navečer.",
+        "fr": "C'est tard le soir."
+      },
+      {
+        "hr": "Koliko je dana do ljeta?",
+        "fr": "Combien de jours avant l'été ?"
+      },
+      {
+        "hr": "Slijedeći tjedan idemo na otok.",
+        "fr": "La semaine prochaine, nous allons sur l'île."
+      },
+      {
+        "hr": "Prošli mjesec sam bio/la ovdje.",
+        "fr": "Le mois dernier, j'étais ici."
+      },
+      {
+        "hr": "Ove godine putujem u Hrvatsku.",
+        "fr": "Cette année, je voyage en Croatie."
+      },
+      {
+        "hr": "Rezervacija je za dva tjedna.",
+        "fr": "La réservation est dans deux semaines."
+      },
+      {
+        "hr": "Koliko traje putovanje trajektom?",
+        "fr": "Combien de temps dure le trajet en ferry ?"
+      },
+      {
+        "hr": "U koje doba dana radi?",
+        "fr": "À quelle heure de la journée travaille-t-il/elle ?"
+      },
+      {
+        "hr": "Sastajemo se svaki dan u devet.",
+        "fr": "Nous nous retrouvons chaque jour à neuf heures."
+      },
+      {
+        "hr": "Ljeti je ovdje jako vruće.",
+        "fr": "En été, il fait très chaud ici."
+      },
+      {
+        "hr": "Zimi je otok miran.",
+        "fr": "En hiver, l'île est calme."
+      },
+      {
+        "hr": "Nadam se da ćemo se vidjeti uskoro.",
+        "fr": "J'espère qu'on se verra bientôt."
+      }
+    ]
+  },
+  {
+    "id": "meteo",
+    "label": "Météo",
+    "icon": "☀️",
+    "phrases": [
+      {
+        "hr": "Kakvo je vrijeme danas?",
+        "fr": "Quel temps fait-il aujourd'hui ?"
+      },
+      {
+        "hr": "Danas je sunčano.",
+        "fr": "Aujourd'hui, il fait ensoleillé."
+      },
+      {
+        "hr": "Bit će kišovito sutra.",
+        "fr": "Il pleuvra demain."
+      },
+      {
+        "hr": "Vjetrovito je na moru.",
+        "fr": "C'est venteux en mer."
+      },
+      {
+        "hr": "Vrlo je vruće ljeti.",
+        "fr": "Il fait très chaud en été."
+      },
+      {
+        "hr": "Zimi je hladno na otocima.",
+        "fr": "En hiver, il fait froid sur les îles."
+      },
+      {
+        "hr": "Nebo je oblačno.",
+        "fr": "Le ciel est nuageux."
+      },
+      {
+        "hr": "Grmi u daljini.",
+        "fr": "Il tonne au loin."
+      },
+      {
+        "hr": "Sunce jako grije.",
+        "fr": "Le soleil chauffe fort."
+      },
+      {
+        "hr": "Trebam kremu za sunčanje.",
+        "fr": "J'ai besoin de crème solaire."
+      },
+      {
+        "hr": "Bura je jako jaka danas.",
+        "fr": "La bora souffle très fort aujourd'hui."
+      },
+      {
+        "hr": "More je mirno jutros.",
+        "fr": "La mer est calme ce matin."
+      },
+      {
+        "hr": "Kakva je prognoza za vikend?",
+        "fr": "Quelles sont les prévisions pour le week-end ?"
+      },
+      {
+        "hr": "Temperatura je trideset stupnjeva.",
+        "fr": "La température est de trente degrés."
+      },
+      {
+        "hr": "Ponesi kišobran, možda će padati kiša.",
+        "fr": "Prends un parapluie, il pourrait pleuvoir."
+      },
+      {
+        "hr": "Nebo je vedro noćas.",
+        "fr": "Le ciel est clair ce soir."
+      },
+      {
+        "hr": "Magla je gusta ujutro.",
+        "fr": "Le brouillard est épais le matin."
+      },
+      {
+        "hr": "Ovo je najtoplije ljeto do sada.",
+        "fr": "C'est l'été le plus chaud jusqu'ici."
+      },
+      {
+        "hr": "Vlažnost je visoka danas.",
+        "fr": "L'humidité est élevée aujourd'hui."
+      },
+      {
+        "hr": "Volim kad je vjetrovito na moru.",
+        "fr": "J'aime quand c'est venteux en mer."
+      },
+      {
+        "hr": "Kiša je osvježila zrak.",
+        "fr": "La pluie a rafraîchi l'air."
+      },
+      {
+        "hr": "Bit će lijepo vrijeme za plažu.",
+        "fr": "Il fera beau pour la plage."
+      },
+      {
+        "hr": "Vjetar dolazi sa sjevera.",
+        "fr": "Le vent vient du nord."
+      },
+      {
+        "hr": "Nebo se razvedrilo.",
+        "fr": "Le ciel s'est dégagé."
+      },
+      {
+        "hr": "Uživajmo dok je sunčano.",
+        "fr": "Profitons pendant qu'il fait beau."
+      }
+    ]
+  },
+  {
+    "id": "obitelj2",
+    "label": "Famille",
+    "icon": "👪",
+    "phrases": [
+      {
+        "hr": "Ovo je moja obitelj.",
+        "fr": "Voici ma famille."
+      },
+      {
+        "hr": "Imam dvije sestre.",
+        "fr": "J'ai deux sœurs."
+      },
+      {
+        "hr": "Moj brat živi u Zagrebu.",
+        "fr": "Mon frère habite à Zagreb."
+      },
+      {
+        "hr": "Moja majka voli kuhati.",
+        "fr": "Ma mère aime cuisiner."
+      },
+      {
+        "hr": "Moj otac je umirovljen.",
+        "fr": "Mon père est à la retraite."
+      },
+      {
+        "hr": "Imam malog sina.",
+        "fr": "J'ai un petit fils."
+      },
+      {
+        "hr": "Moja kći ide u školu.",
+        "fr": "Ma fille va à l'école."
+      },
+      {
+        "hr": "Moji roditelji žive na selu.",
+        "fr": "Mes parents vivent à la campagne."
+      },
+      {
+        "hr": "Moja baka priča divne priče.",
+        "fr": "Ma grand-mère raconte de belles histoires."
+      },
+      {
+        "hr": "Moj djed je bio ribar.",
+        "fr": "Mon grand-père était pêcheur."
+      },
+      {
+        "hr": "Imamo veliku obitelj.",
+        "fr": "Nous avons une grande famille."
+      },
+      {
+        "hr": "Moj muž radi u gradu.",
+        "fr": "Mon mari travaille en ville."
+      },
+      {
+        "hr": "Moja žena je liječnica.",
+        "fr": "Ma femme est médecin."
+      },
+      {
+        "hr": "Imam blizanke.",
+        "fr": "J'ai des jumelles."
+      },
+      {
+        "hr": "Moj nećak je jako pametan.",
+        "fr": "Mon neveu est très intelligent."
+      },
+      {
+        "hr": "Moja nećakinja voli plesati.",
+        "fr": "Ma nièce aime danser."
+      },
+      {
+        "hr": "Volimo se okupljati za blagdane.",
+        "fr": "Nous aimons nous réunir pour les fêtes."
+      },
+      {
+        "hr": "Moja obitelj dolazi iz Dalmacije.",
+        "fr": "Ma famille vient de Dalmatie."
+      },
+      {
+        "hr": "Svi rođaci dolaze ljeti.",
+        "fr": "Tous les cousins viennent en été."
+      },
+      {
+        "hr": "Imamo obiteljsku kuću na otoku.",
+        "fr": "Nous avons une maison de famille sur l'île."
+      },
+      {
+        "hr": "Moj sin voli more.",
+        "fr": "Mon fils aime la mer."
+      },
+      {
+        "hr": "Baka i djed žive s nama.",
+        "fr": "Grand-mère et grand-père vivent avec nous."
+      },
+      {
+        "hr": "Moja sestra se udala prošle godine.",
+        "fr": "Ma sœur s'est mariée l'année dernière."
+      },
+      {
+        "hr": "Volim provoditi vrijeme s obitelji.",
+        "fr": "J'aime passer du temps en famille."
+      },
+      {
+        "hr": "Obitelj mi je najvažnija.",
+        "fr": "La famille est ce qui compte le plus pour moi."
+      }
+    ]
+  },
+  {
+    "id": "emocije",
+    "label": "Émotions & opinions",
+    "icon": "💬",
+    "phrases": [
+      {
+        "hr": "Jako sam sretan/sretna.",
+        "fr": "Je suis très heureux/se."
+      },
+      {
+        "hr": "Ovo mi se jako sviđa.",
+        "fr": "Ça me plaît beaucoup."
+      },
+      {
+        "hr": "Ne sviđa mi se ovo.",
+        "fr": "Ça ne me plaît pas."
+      },
+      {
+        "hr": "Mislim da je to dobra ideja.",
+        "fr": "Je pense que c'est une bonne idée."
+      },
+      {
+        "hr": "Slažem se s tobom.",
+        "fr": "Je suis d'accord avec toi."
+      },
+      {
+        "hr": "Ne slažem se.",
+        "fr": "Je ne suis pas d'accord."
+      },
+      {
+        "hr": "Iznenađen/a sam.",
+        "fr": "Je suis surpris(e)."
+      },
+      {
+        "hr": "Uzbuđen/a sam zbog putovanja.",
+        "fr": "Je suis excité(e) par le voyage."
+      },
+      {
+        "hr": "Malo sam umoran/umorna.",
+        "fr": "Je suis un peu fatigué(e)."
+      },
+      {
+        "hr": "Osjećam se opušteno ovdje.",
+        "fr": "Je me sens détendu(e) ici."
+      },
+      {
+        "hr": "To me čini vrlo sretnim/sretnom.",
+        "fr": "Ça me rend très heureux/se."
+      },
+      {
+        "hr": "Žao mi je zbog toga.",
+        "fr": "Je suis désolé(e) pour ça."
+      },
+      {
+        "hr": "Nedostaješ mi.",
+        "fr": "Tu me manques."
+      },
+      {
+        "hr": "Nedostaje mi dom.",
+        "fr": "Le pays me manque."
+      },
+      {
+        "hr": "Ponosan/ponosna sam na tebe.",
+        "fr": "Je suis fier/fière de toi."
+      },
+      {
+        "hr": "Zabrinut/a sam malo.",
+        "fr": "Je suis un peu inquiet/inquiète."
+      },
+      {
+        "hr": "Sve je u redu.",
+        "fr": "Tout va bien."
+      },
+      {
+        "hr": "Nema razloga za brigu.",
+        "fr": "Il n'y a pas de raison de s'inquiéter."
+      },
+      {
+        "hr": "Uživam u svakom trenutku.",
+        "fr": "Je profite de chaque instant."
+      },
+      {
+        "hr": "Volim ovaj kraj.",
+        "fr": "J'aime cette région."
+      },
+      {
+        "hr": "Ovo mjesto je posebno za mene.",
+        "fr": "Cet endroit est spécial pour moi."
+      },
+      {
+        "hr": "Osjećam se kao kod kuće.",
+        "fr": "Je me sens comme à la maison."
+      },
+      {
+        "hr": "Vjerujem da će sve biti dobro.",
+        "fr": "Je crois que tout ira bien."
+      },
+      {
+        "hr": "Hvala što razumiješ.",
+        "fr": "Merci de comprendre."
+      },
+      {
+        "hr": "Drago mi je što sam ovdje.",
+        "fr": "Je suis content(e) d'être ici."
+      }
+    ]
+  },
+  {
+    "id": "telefon",
+    "label": "Au téléphone",
+    "icon": "📞",
+    "phrases": [
+      {
+        "hr": "Halo?",
+        "fr": "Allô ?"
+      },
+      {
+        "hr": "Tko je to?",
+        "fr": "Qui est-ce ?"
+      },
+      {
+        "hr": "Ovdje Marko.",
+        "fr": "C'est Marko à l'appareil."
+      },
+      {
+        "hr": "Mogu li razgovarati s Anom?",
+        "fr": "Puis-je parler à Ana ?"
+      },
+      {
+        "hr": "Trenutak, molim.",
+        "fr": "Un instant, s'il vous plaît."
+      },
+      {
+        "hr": "Nije dostupna trenutno.",
+        "fr": "Elle n'est pas disponible pour le moment."
+      },
+      {
+        "hr": "Nazvat ću kasnije.",
+        "fr": "Je rappellerai plus tard."
+      },
+      {
+        "hr": "Možete li ostaviti poruku?",
+        "fr": "Pouvez-vous laisser un message ?"
+      },
+      {
+        "hr": "Loša je veza.",
+        "fr": "La connexion est mauvaise."
+      },
+      {
+        "hr": "Ne čujem te dobro.",
+        "fr": "Je ne t'entends pas bien."
+      },
+      {
+        "hr": "Možeš li ponoviti?",
+        "fr": "Peux-tu répéter ?"
+      },
+      {
+        "hr": "Nazovi me natrag, molim.",
+        "fr": "Rappelle-moi, s'il te plaît."
+      },
+      {
+        "hr": "Koji je tvoj broj?",
+        "fr": "Quel est ton numéro ?"
+      },
+      {
+        "hr": "Poslat ću ti poruku.",
+        "fr": "Je vais t'envoyer un message."
+      },
+      {
+        "hr": "Baterija mi je skoro prazna.",
+        "fr": "Ma batterie est presque vide."
+      },
+      {
+        "hr": "Nemam signala ovdje.",
+        "fr": "Je n'ai pas de signal ici."
+      },
+      {
+        "hr": "Javit ću se sutra.",
+        "fr": "Je te contacterai demain."
+      },
+      {
+        "hr": "Hvala na pozivu.",
+        "fr": "Merci pour l'appel."
+      },
+      {
+        "hr": "Moram prekinuti, oprosti.",
+        "fr": "Je dois raccrocher, désolé(e)."
+      },
+      {
+        "hr": "Čuli smo se sutra.",
+        "fr": "On se parlera demain."
+      },
+      {
+        "hr": "Pošalji mi lokaciju, molim.",
+        "fr": "Envoie-moi ta position, s'il te plaît."
+      },
+      {
+        "hr": "Jesi li dobio moju poruku?",
+        "fr": "As-tu reçu mon message ?"
+      },
+      {
+        "hr": "Zovem zbog rezervacije.",
+        "fr": "J'appelle au sujet de la réservation."
+      },
+      {
+        "hr": "Možete li mi poslati e-mail?",
+        "fr": "Pouvez-vous m'envoyer un e-mail ?"
+      },
+      {
+        "hr": "Doviđenja, razgovaramo uskoro.",
+        "fr": "Au revoir, on se reparle bientôt."
+      }
+    ]
+  },
+  {
+    "id": "posao",
+    "label": "Travail & quotidien",
+    "icon": "🗂",
+    "phrases": [
+      {
+        "hr": "U koliko sati počinješ posao?",
+        "fr": "À quelle heure commences-tu le travail ?"
+      },
+      {
+        "hr": "Radim od devet do pet.",
+        "fr": "Je travaille de neuf à cinq."
+      },
+      {
+        "hr": "Imam sastanak ujutro.",
+        "fr": "J'ai une réunion le matin."
+      },
+      {
+        "hr": "Ovaj projekt je vrlo važan.",
+        "fr": "Ce projet est très important."
+      },
+      {
+        "hr": "Trebam dovršiti zadatak danas.",
+        "fr": "Je dois terminer la tâche aujourd'hui."
+      },
+      {
+        "hr": "Kolega mi je poslao dokument.",
+        "fr": "Un collègue m'a envoyé le document."
+      },
+      {
+        "hr": "Idem na godišnji odmor sljedeći tjedan.",
+        "fr": "Je pars en vacances la semaine prochaine."
+      },
+      {
+        "hr": "Radim od kuće danas.",
+        "fr": "Je travaille depuis chez moi aujourd'hui."
+      },
+      {
+        "hr": "Šef je zadovoljan rezultatima.",
+        "fr": "Le patron est satisfait des résultats."
+      },
+      {
+        "hr": "Imamo puno posla ovaj mjesec.",
+        "fr": "Nous avons beaucoup de travail ce mois-ci."
+      },
+      {
+        "hr": "Trebam pauzu.",
+        "fr": "J'ai besoin d'une pause."
+      },
+      {
+        "hr": "Idemo na ručak?",
+        "fr": "On va déjeuner ?"
+      },
+      {
+        "hr": "Rok je sutra.",
+        "fr": "La date limite est demain."
+      },
+      {
+        "hr": "Radno vrijeme je fleksibilno.",
+        "fr": "Les horaires de travail sont flexibles."
+      },
+      {
+        "hr": "Moj posao je zanimljiv.",
+        "fr": "Mon travail est intéressant."
+      },
+      {
+        "hr": "Volim svoj tim.",
+        "fr": "J'aime mon équipe."
+      },
+      {
+        "hr": "Prezentacija je bila uspješna.",
+        "fr": "La présentation a été un succès."
+      },
+      {
+        "hr": "Trebamo revidirati plan.",
+        "fr": "Nous devons revoir le plan."
+      },
+      {
+        "hr": "Sutra imam slobodan dan.",
+        "fr": "Demain j'ai un jour de congé."
+      },
+      {
+        "hr": "Ovo je moje svakodnevno putovanje na posao.",
+        "fr": "C'est mon trajet quotidien pour le travail."
+      },
+      {
+        "hr": "Radim iz doma dva dana tjedno.",
+        "fr": "Je travaille depuis chez moi deux jours par semaine."
+      },
+      {
+        "hr": "Umoran/na sam nakon posla.",
+        "fr": "Je suis fatigué(e) après le travail."
+      },
+      {
+        "hr": "Vikend je za odmor.",
+        "fr": "Le week-end, c'est pour se reposer."
+      },
+      {
+        "hr": "Volim ravnotežu između posla i života.",
+        "fr": "J'aime l'équilibre entre le travail et la vie."
+      },
+      {
+        "hr": "Sutra počinjem novi posao.",
+        "fr": "Demain je commence un nouveau travail."
+      }
+    ]
+  },
+  {
+    "id": "izrazi",
+    "label": "Expressions courantes",
+    "icon": "💡",
+    "phrases": [
+      {
+        "hr": "Nema problema.",
+        "fr": "Pas de problème."
+      },
+      {
+        "hr": "Nije važno.",
+        "fr": "Ce n'est pas important."
+      },
+      {
+        "hr": "U redu je.",
+        "fr": "C'est bon, ça va."
+      },
+      {
+        "hr": "Naravno!",
+        "fr": "Bien sûr !"
+      },
+      {
+        "hr": "Naravno da ne.",
+        "fr": "Bien sûr que non."
+      },
+      {
+        "hr": "Nema šanse!",
+        "fr": "Aucune chance !"
+      },
+      {
+        "hr": "To je to.",
+        "fr": "Voilà, c'est ça."
+      },
+      {
+        "hr": "Šalim se.",
+        "fr": "Je plaisante."
+      },
+      {
+        "hr": "Ozbiljno?",
+        "fr": "Sérieusement ?"
+      },
+      {
+        "hr": "Nevjerojatno!",
+        "fr": "Incroyable !"
+      },
+      {
+        "hr": "Baš šteta.",
+        "fr": "Quel dommage."
+      },
+      {
+        "hr": "Nemoj brinuti.",
+        "fr": "Ne t'inquiète pas."
+      },
+      {
+        "hr": "Polako.",
+        "fr": "Doucement / du calme."
+      },
+      {
+        "hr": "Idemo!",
+        "fr": "Allons-y !"
+      },
+      {
+        "hr": "Čekaj malo.",
+        "fr": "Attends un peu."
+      },
+      {
+        "hr": "Nemam pojma.",
+        "fr": "Je n'en ai aucune idée."
+      },
+      {
+        "hr": "Tko zna.",
+        "fr": "Qui sait."
+      },
+      {
+        "hr": "Kako god želiš.",
+        "fr": "Comme tu veux."
+      },
+      {
+        "hr": "To ovisi.",
+        "fr": "Ça dépend."
+      },
+      {
+        "hr": "Bez brige.",
+        "fr": "Ne t'en fais pas."
+      },
+      {
+        "hr": "Sve je moguće.",
+        "fr": "Tout est possible."
+      },
+      {
+        "hr": "Nikad se ne zna.",
+        "fr": "On ne sait jamais."
+      },
+      {
+        "hr": "To je život.",
+        "fr": "C'est la vie."
+      },
+      {
+        "hr": "Bolje ikad nego nikad.",
+        "fr": "Mieux vaut tard que jamais."
+      },
+      {
+        "hr": "Živi i pusti druge da žive.",
+        "fr": "Vis et laisse vivre."
+      }
+    ]
+  },
+  {
+    "id": "pitanja",
+    "label": "Questions utiles",
+    "icon": "❓",
+    "phrases": [
+      {
+        "hr": "Što je ovo?",
+        "fr": "Qu'est-ce que c'est ?"
+      },
+      {
+        "hr": "Tko je ta osoba?",
+        "fr": "Qui est cette personne ?"
+      },
+      {
+        "hr": "Zašto je to tako?",
+        "fr": "Pourquoi est-ce ainsi ?"
+      },
+      {
+        "hr": "Kako to funkcionira?",
+        "fr": "Comment ça fonctionne ?"
+      },
+      {
+        "hr": "Kada počinje?",
+        "fr": "Quand ça commence ?"
+      },
+      {
+        "hr": "Gdje se to nalazi?",
+        "fr": "Où ça se trouve ?"
+      },
+      {
+        "hr": "Koliko dugo traje?",
+        "fr": "Combien de temps ça dure ?"
+      },
+      {
+        "hr": "Koliko je to daleko?",
+        "fr": "À quelle distance est-ce ?"
+      },
+      {
+        "hr": "Tko je odgovoran za ovo?",
+        "fr": "Qui est responsable de ça ?"
+      },
+      {
+        "hr": "Što se dogodilo?",
+        "fr": "Qu'est-ce qui s'est passé ?"
+      },
+      {
+        "hr": "Možeš li mi pomoći?",
+        "fr": "Peux-tu m'aider ?"
+      },
+      {
+        "hr": "Možete li objasniti?",
+        "fr": "Pouvez-vous expliquer ?"
+      },
+      {
+        "hr": "Imate li vremena sada?",
+        "fr": "Avez-vous du temps maintenant ?"
+      },
+      {
+        "hr": "Trebam li rezervaciju?",
+        "fr": "Ai-je besoin d'une réservation ?"
+      },
+      {
+        "hr": "Je li to obavezno?",
+        "fr": "Est-ce obligatoire ?"
+      },
+      {
+        "hr": "Koja je razlika?",
+        "fr": "Quelle est la différence ?"
+      },
+      {
+        "hr": "Što predlažete?",
+        "fr": "Que suggérez-vous ?"
+      },
+      {
+        "hr": "Koji je najbolji način?",
+        "fr": "Quelle est la meilleure façon ?"
+      },
+      {
+        "hr": "Zašto ne?",
+        "fr": "Pourquoi pas ?"
+      },
+      {
+        "hr": "Kako se to piše?",
+        "fr": "Comment ça s'écrit ?"
+      },
+      {
+        "hr": "Kako se to izgovara?",
+        "fr": "Comment ça se prononce ?"
+      },
+      {
+        "hr": "Što to znači?",
+        "fr": "Qu'est-ce que ça veut dire ?"
+      },
+      {
+        "hr": "Ima li još pitanja?",
+        "fr": "Y a-t-il d'autres questions ?"
+      },
+      {
+        "hr": "Mogu li nešto pitati?",
+        "fr": "Puis-je demander quelque chose ?"
+      },
+      {
+        "hr": "Jeste li sigurni?",
+        "fr": "Êtes-vous sûr(e) ?"
+      }
+    ]
+  },
+  {
+    "id": "plaza",
+    "label": "Au marché / à la plage",
+    "icon": "🏖",
+    "phrases": [
+      {
+        "hr": "Gdje je najbliža plaža?",
+        "fr": "Où est la plage la plus proche ?"
+      },
+      {
+        "hr": "Je li plaža pješčana ili kamenita?",
+        "fr": "La plage est-elle de sable ou de galets ?"
+      },
+      {
+        "hr": "Iznajmljujete li ležaljke?",
+        "fr": "Louez-vous des transats ?"
+      },
+      {
+        "hr": "Koliko košta suncobran?",
+        "fr": "Combien coûte un parasol ?"
+      },
+      {
+        "hr": "Je li more toplo danas?",
+        "fr": "La mer est-elle chaude aujourd'hui ?"
+      },
+      {
+        "hr": "Ima li spasilaca ovdje?",
+        "fr": "Y a-t-il des sauveteurs ici ?"
+      },
+      {
+        "hr": "Je li sigurno plivati ovdje?",
+        "fr": "Est-il sûr de nager ici ?"
+      },
+      {
+        "hr": "Volim ronjenje.",
+        "fr": "J'aime la plongée."
+      },
+      {
+        "hr": "Gdje mogu unajmiti kajak?",
+        "fr": "Où puis-je louer un kayak ?"
+      },
+      {
+        "hr": "Voda je vrlo bistra.",
+        "fr": "L'eau est très claire."
+      },
+      {
+        "hr": "Trebam više kreme za sunčanje.",
+        "fr": "J'ai besoin de plus de crème solaire."
+      },
+      {
+        "hr": "Gdje je tržnica danas?",
+        "fr": "Où est le marché aujourd'hui ?"
+      },
+      {
+        "hr": "Kada se otvara tržnica?",
+        "fr": "Quand ouvre le marché ?"
+      },
+      {
+        "hr": "Ovo je svježa riba.",
+        "fr": "C'est du poisson frais."
+      },
+      {
+        "hr": "Koliko košta kilogram rajčica?",
+        "fr": "Combien coûte un kilo de tomates ?"
+      },
+      {
+        "hr": "Ovo voće je domaće.",
+        "fr": "Ces fruits sont locaux."
+      },
+      {
+        "hr": "Mogu li probati ovo?",
+        "fr": "Puis-je goûter ceci ?"
+      },
+      {
+        "hr": "Prodavačica je jako ljubazna.",
+        "fr": "La vendeuse est très gentille."
+      },
+      {
+        "hr": "Volim mirise s tržnice.",
+        "fr": "J'aime les odeurs du marché."
+      },
+      {
+        "hr": "Kupit ću malo maslinovog ulja.",
+        "fr": "Je vais acheter un peu d'huile d'olive."
+      },
+      {
+        "hr": "Je li ovo domaći med?",
+        "fr": "Est-ce du miel local ?"
+      },
+      {
+        "hr": "Ova lavanda ima divan miris.",
+        "fr": "Cette lavande a une odeur merveilleuse."
+      },
+      {
+        "hr": "Gdje mogu naći svježi kruh?",
+        "fr": "Où puis-je trouver du pain frais ?"
+      },
+      {
+        "hr": "Hvala, sve je izvrsno.",
+        "fr": "Merci, tout est excellent."
+      },
+      {
+        "hr": "Vidimo se sljedeći put na tržnici.",
+        "fr": "On se voit la prochaine fois au marché."
+      }
+    ]
+  }
+];
+
 function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
 
 function buildQuiz(){
@@ -246,6 +2389,7 @@ const state = {
   vocab:{ catId:VOCAB_CATEGORIES[0].id, idx:0, flipped:false },
   grammar:{ tab:"cases" },
   phrases:{ i:0, pool:[], chosen:[], result:null },
+  izrazi:{ catId:PHRASEBOOK[0].id, query:"" },
   quiz:{ questions:null, i:0, selected:null, score:0, done:false },
 };
 function resetBuilder(){
@@ -260,7 +2404,8 @@ const STOPS = [
   {id:"vocab", place:"Split", label:"Vokabular", icon:"⚓"},
   {id:"grammar", place:"Hvar", label:"Gramatika", icon:"〰️"},
   {id:"phrases", place:"Vis", label:"Rečenice", icon:"🧭"},
-  {id:"quiz", place:"Korčula", label:"Kviz", icon:"📍"},
+  {id:"izrazi", place:"Korčula", label:"Izrazi", icon:"📖"},
+  {id:"quiz", place:"Dubrovnik", label:"Kviz", icon:"📍"},
 ];
 
 /* ================= RENDER ================= */
@@ -379,6 +2524,38 @@ function renderPhrases(){
     </div>`;
 }
 
+function renderIzraziList(category, query){
+  const q = query.trim().toLowerCase();
+  const filtered = q
+    ? category.phrases.filter(p=>p.hr.toLowerCase().includes(q) || p.fr.toLowerCase().includes(q))
+    : category.phrases;
+  return filtered.length
+    ? filtered.map(p=>`
+        <div class="card" style="margin-bottom:8px; padding:14px;">
+          <p style="font-family:'Fraunces',serif; font-weight:600; font-size:1.02rem; margin:0;">${p.hr}</p>
+          <p style="font-size:13px; opacity:.65; margin:3px 0 0;">${p.fr}</p>
+        </div>`).join("")
+    : `<p style="text-align:center; opacity:.4; padding:24px 0; font-size:13px;">Aucune phrase trouvée.</p>`;
+}
+
+function renderIzrazi(){
+  const st = state.izrazi;
+  const category = PHRASEBOOK.find(c=>c.id===st.catId);
+
+  const chipsHtml = PHRASEBOOK.map(c=>`
+    <button class="chip" style="font-size:11px; padding:6px 12px; ${st.catId===c.id?`background:var(--wine);border-color:var(--wine);color:var(--limestone);`:''}" onclick="App.setIzraziCat('${c.id}')">${c.icon} ${c.label}</button>
+  `).join("");
+
+  return `
+    <p class="card-use" style="margin-bottom:14px;">500 phrases prêtes à l'emploi, réparties en 20 thèmes — ${category.phrases.length} dans ce thème.</p>
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; padding:9px 14px; border-radius:999px; background:var(--limestoneDeep);">
+      <span style="opacity:.5;">🔎</span>
+      <input id="izraziSearch" value="${st.query.replace(/"/g,'&quot;')}" oninput="App.setIzraziQuery(this.value)" placeholder="Chercher une phrase..." style="border:none; background:transparent; outline:none; font-size:14px; width:100%; font-family:'Work Sans',sans-serif; color:var(--ink);" />
+    </div>
+    <div class="chips" style="margin-bottom:16px;">${chipsHtml}</div>
+    <div id="izraziList">${renderIzraziList(category, st.query)}</div>`;
+}
+
 function renderQuiz(){
   if(!state.quiz.questions){ state.quiz.questions = buildQuiz(); }
   const qz = state.quiz;
@@ -418,6 +2595,7 @@ function render(){
   if(state.section==="vocab") main.innerHTML = renderVocab();
   else if(state.section==="grammar") main.innerHTML = renderGrammar();
   else if(state.section==="phrases") main.innerHTML = renderPhrases();
+  else if(state.section==="izrazi") main.innerHTML = renderIzrazi();
   else if(state.section==="quiz") main.innerHTML = renderQuiz();
 }
 
@@ -457,6 +2635,17 @@ const App = {
     state.phrases.i = (state.phrases.i+dir+BUILDER_EXERCISES.length)%BUILDER_EXERCISES.length;
     resetBuilder();
     render();
+  },
+  setIzraziCat(id){
+    state.izrazi.catId = id;
+    state.izrazi.query = "";
+    render();
+  },
+  setIzraziQuery(v){
+    state.izrazi.query = v;
+    const category = PHRASEBOOK.find(c=>c.id===state.izrazi.catId);
+    const listEl = document.getElementById("izraziList");
+    if(listEl) listEl.innerHTML = renderIzraziList(category, v);
   },
   answer(opt){
     const qz = state.quiz;
